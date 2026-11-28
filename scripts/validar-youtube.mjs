@@ -15,8 +15,32 @@ async function abrirYT(id) {
   const p = await amb.navegador.newPage();
   await p.goto(`https://www.youtube.com/watch?v=${id}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await p.waitForSelector('video', { timeout: 30000 });
-  await dormir(4000);
+  await dormir(2000);
   return p;
+}
+
+// Dá play e espera o vídeo de fato andar (e qualquer anúncio terminar).
+async function tocarDeVerdade(p, nome) {
+  await p.evaluate(() => {
+    document.querySelector('video').play();
+  });
+  const fim = Date.now() + 60000;
+  while (Date.now() < fim) {
+    const ok = await p.evaluate(() => {
+      const v = document.querySelector('video');
+      const anuncio = !!document.querySelector('.ad-showing');
+      if (anuncio) document.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button-modern')?.click();
+      if (v.paused && !anuncio) v.play();
+      return !anuncio && !v.paused && v.currentTime > 1;
+    });
+    if (ok) return;
+    await dormir(250);
+  }
+  const estado = await p.evaluate(() => {
+    const v = document.querySelector('video');
+    return { pausado: v.paused, tempo: v.currentTime, prontidao: v.readyState, anuncio: !!document.querySelector('.ad-showing'), src: !!v.src };
+  });
+  throw new Error(`o vídeo "${nome}" não começou a tocar: ${JSON.stringify(estado)}`);
 }
 const video = (p) =>
   p.evaluate(() => {
@@ -26,15 +50,13 @@ const video = (p) =>
 
 try {
   const musica = await abrirYT(idMusica);
-  await musica.evaluate(() => {
-    document.querySelector('video').play();
-  });
-  await dormir(3000);
+  await tocarDeVerdade(musica, 'música');
   await amb.noSw((i) => globalThis.maestro.usarAba(i), await amb.idDaAba(musica));
   const volumeOriginal = (await video(musica)).volume;
   log('música tocando', await video(musica));
 
   const aula = await abrirYT(idAula);
+  // A aula não pode ter anúncio na frente: esperamos ela tocar com a música já pausada ou não.
   const inicioAula = Date.now();
   await aula.evaluate(() => {
     document.querySelector('video').play();
