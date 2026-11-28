@@ -85,13 +85,21 @@
             <p data-i18n="welStep3Text">Deu play numa aula, num vídeo ou num áudio do WhatsApp Web? A música abaixa e pausa. Quando você parar, ela volta de onde estava.</p>
           </div>
           <svg class="ilustracao" viewBox="0 0 360 150" role="img" aria-hidden="true">
-            <text x="16" y="30" class="rotulo-linha" data-i18n="welLaneMusic">Música</text>
-            <text x="16" y="94" class="rotulo-linha" data-i18n="welLaneOther">Outro áudio</text>
-            <path d="M16 56 H110 C 128 56, 128 72, 146 72 H232 C 250 72, 250 56, 268 56 H344" class="onda musica" />
-            <rect x="146" y="102" width="86" height="18" rx="9" class="bloco-outro" />
-            <text x="189" y="115" class="texto-bloco" text-anchor="middle">▶ aula</text>
-            <text x="128" y="140" class="nota">fade</text>
-            <text x="250" y="140" class="nota">volta</text>
+            <!-- linha do tempo: música (cima) e outro áudio (baixo) -->
+            <text x="14" y="22" class="rotulo-linha" data-i18n="welLaneMusic">Música</text>
+            <text x="14" y="108" class="rotulo-linha" data-i18n="welLaneOther">Outro áudio</text>
+            <path d="M14 40 H112 C 128 40, 132 76, 146 76" class="onda musica" />
+            <path d="M146 76 H246" class="onda pausada" />
+            <path d="M246 76 C 262 76, 268 40, 290 40 H346" class="onda musica" />
+            <rect x="146" y="116" width="100" height="20" rx="10" class="bloco-outro" />
+            <text x="196" y="130" class="texto-bloco" text-anchor="middle">▶ aula</text>
+            <text x="112" y="92" class="nota" text-anchor="middle">fade</text>
+            <text x="196" y="68" class="nota" text-anchor="middle">❚❚</text>
+            <text x="282" y="92" class="nota" text-anchor="middle">volta</text>
+            <circle r="5" class="cabeca">
+              <animateMotion dur="5s" repeatCount="indefinite"
+                path="M14 40 H112 C 128 40, 132 76, 146 76 H246 C 262 76, 268 40, 290 40 H346" />
+            </circle>
           </svg>
         </li>
       </ol>

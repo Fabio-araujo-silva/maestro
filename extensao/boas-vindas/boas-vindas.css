@@ -48,7 +48,7 @@ main {
   display: grid;
   grid-template-columns: 44px 1fr 360px;
   gap: 20px;
-  align-items: center;
+  align-items: start;
   background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: 20px;
@@ -75,7 +75,7 @@ main {
   align-self: start;
 }
 .texto h2 {
-  margin: 0 0 6px;
+  margin: 8px 0 6px;
   font-size: 19px;
 }
 .texto p {
@@ -184,19 +184,16 @@ main {
   stroke-linecap: round;
 }
 .onda.musica {
-  stroke: url(#g1);
   stroke: var(--acento);
-  stroke-dasharray: 340;
-  animation: desenhar 3s ease-in-out infinite;
 }
-@keyframes desenhar {
-  0% {
-    stroke-dashoffset: 340;
-  }
-  60%,
-  100% {
-    stroke-dashoffset: 0;
-  }
+.onda.pausada {
+  stroke: var(--texto-3);
+  stroke-width: 3;
+  stroke-dasharray: 2 7;
+}
+.cabeca {
+  fill: var(--acento-2);
+  filter: drop-shadow(0 0 6px var(--acento-2));
 }
 .bloco-outro {
   fill: var(--pausa);
