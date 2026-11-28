@@ -247,20 +247,20 @@ test('som de Web Audio (sem <audio>/<video>) também pausa, pelo indicador de so
   }
 });
 
-// Com janela, o "parar worker" do DevTools às vezes deixa o worker parado até outra página da
-// extensão abrir (artefato do DevTools). No uso real o Maestro nem deixa o worker dormir durante
-// uma interrupção (ver ajustarManterVivo), então este cenário roda no modo headless.
-test('o Chrome desligar o service worker no meio da pausa não trava nada', { skip: COM_JANELA && 'só no modo headless' }, async () => {
+// Simula o Chrome encerrando o service worker no meio de uma pausa e confere que o worker
+// novo lembra de tudo: que a música foi pausada por nós, quem interrompeu e qual é a fonte.
+// Observação: depois de um "parar worker" do DevTools, o Chrome às vezes só religa o worker
+// quando uma página da extensão abre (as mensagens das abas ficam na fila). Por isso o teste
+// religa o worker abrindo a página de opções — no uso real o Maestro nem dorme durante uma
+// interrupção (ver ajustarManterVivo no service worker).
+test('o Chrome desligar o service worker no meio da pausa não trava nada', async () => {
   await garantirMusicaTocando();
   const aula = await amb.abrir('outro.html');
   try {
     await aula.evaluate(() => window.v.play());
     await esperarAte(async () => !(await tocandoMusica()), { mensagem: 'pausar' });
-    await amb.sw.evaluate(() => {
-      globalThis.marcaDoTeste = 'worker antigo';
-    });
     await dormir(200);
-    // Simula o Chrome encerrando o service worker por ociosidade.
+
     const cdp = await aula.createCDPSession();
     await cdp.send('ServiceWorker.enable');
     const parou = new Promise((ok) =>
@@ -270,17 +270,24 @@ test('o Chrome desligar o service worker no meio da pausa não trava nada', { sk
     );
     await cdp.send('ServiceWorker.stopAllWorkers');
     await comLimite(parou, 5000, 'o service worker parar');
-    await dormir(300);
-    // A aula termina: a mensagem acorda um service worker NOVO, que precisa lembrar de tudo.
-    await aula.evaluate(() => window.v.pause());
-    await esperarAte(tocandoMusica, { mensagem: 'voltar mesmo após o service worker reiniciar', limite: 10000 });
-    // O worker novo lembra da fonte e voltou ao estado ocioso.
+
+    // Religa o worker: ele tem que acordar ainda "pausado", sem devolver a música antes da hora.
     const pagina = await amb.navegador.newPage();
     await pagina.goto(`chrome-extension://${amb.idExtensao}/opcoes/opcoes.html`);
     const r = await pagina.evaluate(() => chrome.runtime.sendMessage({ tipo: 'estado' }));
-    await pagina.close();
+    assert.equal(r.estado.fase, 'pausado', 'acordou lembrando que a música está pausada');
     assert.equal(r.estado.fonte?.tipo, 'aba', 'lembrou a fonte');
-    assert.equal(r.estado.fase, 'ocioso');
+    await dormir(1500);
+    assert.equal(await tocandoMusica(), false, 'não devolveu a música com a aula ainda tocando');
+
+    // A aula termina: o worker novo devolve a música.
+    await aula.evaluate(() => window.v.pause());
+    await esperarAte(tocandoMusica, { mensagem: 'voltar depois do reinício', limite: 8000 });
+    await esperarAte(
+      async () => (await pagina.evaluate(() => chrome.runtime.sendMessage({ tipo: 'estado' }))).estado.fase === 'ocioso',
+      { mensagem: 'motor voltar a ocioso' },
+    );
+    await pagina.close();
   } finally {
     await aula.close();
   }
