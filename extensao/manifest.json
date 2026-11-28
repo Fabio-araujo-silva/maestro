@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "Maestro",
+  "description": "__MSG_extDescription__",
+  "version": "1.0.0",
+  "default_locale": "pt_BR",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx/pRgYZ5p4FOQTxsHFY+xGBVxUodbJUNguUEL9omdATlKOO4+HM00IdvR7GHBDyV/iq014fNlVOY7Xb4zwzoRp/3Hk6rouVag9GJ94IVGal4anrTOqWO3Q5qmC4GxFIS44eX+jX6jo+I/JGKy8VQkcnd3uYmV8vvqnqQ/m0yvJfJtLV2nSohQ1EWHVtSZtQqmZdvXeOSj/y9voyIz2AUDwR6HJ9BpkbnpjVFH88onQUWrclSOFG1LOpTse8nsxxfHSOuYs33MHxlwbYFjmk4Z6d/FpTg1piyj6u9HpZGG4kjw377iQzQtgpyH4cNk33twdzH4TItDfeazym++fJM8QIDAQAB",
+  "icons": {
+    "16": "icones/icone-16.png",
+    "32": "icones/icone-32.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  },
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "opcoes/opcoes.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "nativeMessaging",
+    "contextMenus",
+    "alarms"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/gancho-pagina.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/ponte.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "commands": {
+    "definir-fonte": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "__MSG_cmdSetSource__"
+    },
+    "ligar-desligar": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "__MSG_cmdToggle__"
+    }
+  }
+}
