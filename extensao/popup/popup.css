@@ -163,7 +163,7 @@ main {
   font-size: 12.5px;
   color: var(--texto-2);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -388,4 +388,32 @@ main {
 .atalho kbd {
   font-size: 10.5px;
   padding: 0 4px;
+}
+
+/* Cartão da aba que é a música (quando não é a aba atual) */
+div.fonte {
+  cursor: default;
+}
+.ir {
+  border: 1px solid var(--borda-forte);
+  background: var(--cartao-2);
+  color: var(--texto-2);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  flex: none;
+}
+.ir:hover {
+  border-color: var(--acento);
+  color: var(--texto);
+}
+
+/* Sem favicon: mostra uma nota no lugar */
+.fonte-icone:has(img.escondido)::after,
+.fonte-icone:has(img:not([src]))::after {
+  content: '♪';
+  color: var(--acento);
+  font-weight: 700;
 }

@@ -40,6 +40,17 @@
       <section class="bloco">
         <h2 data-i18n="popupSourceTitle">Qual é a sua música?</h2>
         <div class="fontes" role="radiogroup" data-i18n-aria="popupSourceTitle">
+          <!-- Aparece quando a música é uma aba diferente da atual -->
+          <div id="fonte-outra" class="fonte escondido" role="radio" aria-checked="true">
+            <span class="fonte-icone"><img id="fonte-outra-icone" alt="" width="18" height="18" /></span>
+            <span class="fonte-textos">
+              <span id="fonte-outra-nome" class="fonte-nome"></span>
+              <span id="fonte-outra-sub" class="fonte-sub"></span>
+            </span>
+            <button id="ir-para-fonte" class="ir" data-i18n="popupGoToTab">ir para a aba</button>
+            <span class="marcador" aria-hidden="true"></span>
+          </div>
+
           <button id="fonte-aba" class="fonte" role="radio" aria-checked="false">
             <span class="fonte-icone"><img id="fonte-aba-icone" alt="" width="18" height="18" /></span>
             <span class="fonte-textos">

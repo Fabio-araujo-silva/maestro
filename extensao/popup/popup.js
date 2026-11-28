@@ -115,10 +115,20 @@ function desenhar() {
     if (estado.ultimoErro) detalhe.textContent = textoDoErro(estado.ultimoErro);
   }
 
-  // ── Fonte: esta aba ──
-  const botaoAba = $('fonte-aba');
+  // ── Fonte: outra aba (a música está em uma aba que não é a atual) ──
   const ehFonteAba = !!abaAtual?.ehFonte;
   const fonteEhOutraAba = estado.fonte?.tipo === 'aba' && !ehFonteAba;
+  $('fonte-outra').classList.toggle('escondido', !fonteEhOutraAba);
+  if (fonteEhOutraAba) {
+    $('fonte-outra-nome').textContent = fonte.faixa || estado.fonte.titulo || nomeDoSite(estado.fonte.url);
+    $('fonte-outra-sub').textContent = nomeDoSite(estado.fonte.url) || t('aTab');
+    const icone = $('fonte-outra-icone');
+    if (fonteIcone) icone.src = fonteIcone;
+    icone.classList.toggle('escondido', !fonteIcone);
+  }
+
+  // ── Fonte: esta aba ──
+  const botaoAba = $('fonte-aba');
   botaoAba.setAttribute('aria-checked', String(ehFonteAba));
   botaoAba.disabled = !abaAtual?.podeUsar;
   const img = $('fonte-aba-icone');
@@ -132,7 +142,7 @@ function desenhar() {
   if (!abaAtual?.podeUsar) {
     $('fonte-aba-titulo').textContent = t('popupTabForbidden');
   } else if (fonteEhOutraAba) {
-    $('fonte-aba-titulo').textContent = t('popupTabSwitch', [estado.fonte.titulo || '']);
+    $('fonte-aba-titulo').textContent = t('popupTabSwitchShort', [abaAtual.titulo || nomeDoSite(abaAtual.url)]);
   } else {
     $('fonte-aba-titulo').textContent = abaAtual.titulo || nomeDoSite(abaAtual.url);
   }
@@ -223,6 +233,17 @@ $('fonte-app').addEventListener('click', () => {
   acao({ tipo: 'usar-app' });
 });
 $('remover-fonte').addEventListener('click', () => acao({ tipo: 'remover-fonte' }));
+$('ir-para-fonte').addEventListener('click', async () => {
+  const f = ultimo?.estado.fonte;
+  if (f?.tipo !== 'aba') return;
+  try {
+    const aba = await chrome.tabs.update(f.abaId, { active: true });
+    await chrome.windows.update(aba.windowId, { focused: true });
+  } catch {
+    /* a aba pode ter fechado */
+  }
+  window.close();
+});
 $('voltar-agora').addEventListener('click', () => acao({ tipo: 'voltar-agora' }));
 $('modo-pausar').addEventListener('click', () => acao({ tipo: 'config', config: { modo: 'pausar' } }));
 $('modo-abaixar').addEventListener('click', () => acao({ tipo: 'config', config: { modo: 'abaixar' } }));

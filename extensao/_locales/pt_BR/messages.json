@@ -68,9 +68,6 @@
   "popupTabForbidden": {
     "message": "páginas do Chrome não podem ser usadas"
   },
-  "popupTabSwitch": {
-    "message": "trocar (hoje: $1)"
-  },
   "popupAppClosed": {
     "message": "$1 está fechado"
   },
@@ -439,5 +436,11 @@
   },
   "welFooter": {
     "message": "Dica: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> transforma a aba atual na sua música."
+  },
+  "popupGoToTab": {
+    "message": "ir para a aba"
+  },
+  "popupTabSwitchShort": {
+    "message": "usar esta: $1"
   }
 }

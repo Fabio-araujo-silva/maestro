@@ -68,9 +68,6 @@
   "popupTabForbidden": {
     "message": "Chrome pages can't be used"
   },
-  "popupTabSwitch": {
-    "message": "switch (now: $1)"
-  },
   "popupAppClosed": {
     "message": "$1 is closed"
   },
@@ -439,5 +436,11 @@
   },
   "welFooter": {
     "message": "Tip: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> turns the current tab into your music."
+  },
+  "popupGoToTab": {
+    "message": "go to tab"
+  },
+  "popupTabSwitchShort": {
+    "message": "use this one: $1"
   }
 }
