@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="Passo 6: com a música aberta, clique no Maestro e escolha Esta aba; ou escolha Spotify para o app do computador">
+  <defs>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#1fc8e6"/>
+    </linearGradient>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      .janela { fill: #ffffff; stroke: #d8d5e6; stroke-width: 1.5; }
+      .barra { fill: #eeecf5; }
+      .endereco { fill: #ffffff; stroke: #d8d5e6; }
+      .url { font-size: 14px; fill: #4a4366; }
+      .video { fill: #1b1534; }
+      .popup { fill: #17142a; filter: drop-shadow(0 10px 24px rgba(27, 21, 52, 0.35)); }
+      .p-titulo { font-size: 16px; font-weight: 800; fill: #f3f1ff; }
+      .p-sub { font-size: 12px; fill: #8a84ad; }
+      .p-rot { font-size: 11px; font-weight: 700; fill: #8a84ad; letter-spacing: 1px; }
+      .p-item { font-size: 14px; font-weight: 700; fill: #f3f1ff; }
+      .p-fraco { font-size: 12px; fill: #8a84ad; }
+      .cartao { fill: #1d1933; stroke: rgba(255,255,255,0.08); }
+      .cartao-ativo { fill: #2a2150; stroke: #8b5cf6; stroke-width: 1.5; }
+      .bola { fill: #7c3aed; }
+      .bola-txt { font-size: 16px; font-weight: 800; fill: #fff; }
+      .balao { fill: #1b1534; }
+      .balao-txt { font-size: 14px; font-weight: 700; fill: #fff; }
+      .texto { font-size: 14px; fill: #4a4366; }
+      @keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .anel { fill: none; stroke: #a78bfa; stroke-width: 2.5; animation: pulso 1.4s ease-in-out infinite; }
+      .anel-claro { fill: none; stroke: #7c3aed; stroke-width: 2.5; animation: pulso 1.4s ease-in-out infinite; }
+      @keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+      .eq { fill: #a78bfa; transform-box: fill-box; transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="10" y="10" width="880" height="440" rx="16" class="janela"/>
+  <path d="M10 26 a16 16 0 0 1 16 -16 h848 a16 16 0 0 1 16 16 v44 h-880 z" class="barra"/>
+  <circle cx="34" cy="40" r="6" fill="#ff5f57"/><circle cx="54" cy="40" r="6" fill="#febc2e"/><circle cx="74" cy="40" r="6" fill="#28c840"/>
+  <rect x="100" y="24" width="560" height="32" rx="16" class="endereco"/>
+  <text x="122" y="45" class="url">youtube.com/watch?v=lofi-para-estudar</text>
+  <g transform="translate(690 28)">
+    <rect width="24" height="24" rx="6" fill="url(#logo)"/>
+    <text x="12" y="17" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">♪</text>
+  </g>
+  <circle cx="702" cy="40" r="18" class="anel-claro"/>
+
+  <!-- o vídeo de música -->
+  <rect x="40" y="96" width="400" height="226" rx="12" class="video"/>
+  <path d="M222 182 l42 27 -42 27 z" fill="#fff" opacity="0.9"/>
+  <rect x="40" y="336" width="300" height="14" rx="7" fill="#e5e2f0"/>
+  <rect x="40" y="360" width="200" height="10" rx="5" fill="#eeecf5"/>
+  <text x="40" y="410" class="texto">1. Abra a música e dê play.</text>
+  <text x="40" y="432" class="texto">2. Clique no ícone do Maestro e escolha “Esta aba”.</text>
+
+  <!-- popup -->
+  <g transform="translate(520 70)">
+    <rect width="340" height="360" rx="14" class="popup"/>
+    <rect x="16" y="16" width="30" height="30" rx="8" fill="url(#logo)"/>
+    <text x="31" y="37" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">♪</text>
+    <text x="56" y="30" class="p-titulo">Maestro</text>
+    <text x="56" y="46" class="p-sub">sua música dá a vez</text>
+    <rect x="276" y="20" width="44" height="24" rx="12" fill="#8b5cf6"/>
+    <circle cx="308" cy="32" r="9" fill="#fff"/>
+
+    <rect x="16" y="64" width="308" height="62" rx="12" class="cartao"/>
+    <rect x="28" y="76" width="38" height="38" rx="10" fill="rgba(139,92,246,0.18)"/>
+    <rect x="36" y="88" width="4" height="18" rx="2" class="eq"/>
+    <rect x="43" y="88" width="4" height="18" rx="2" class="eq" style="animation-delay:-0.3s"/>
+    <rect x="50" y="88" width="4" height="18" rx="2" class="eq" style="animation-delay:-0.6s"/>
+    <rect x="57" y="88" width="4" height="18" rx="2" class="eq" style="animation-delay:-0.15s"/>
+    <text x="78" y="92" class="p-item">lofi para estudar</text>
+    <text x="78" y="112" class="p-fraco">De olho na sua música</text>
+
+    <text x="16" y="152" class="p-rot">QUAL É A SUA MÚSICA?</text>
+    <rect x="16" y="164" width="308" height="52" rx="10" class="cartao-ativo"/>
+    <text x="34" y="187" class="p-item">Esta aba</text>
+    <text x="34" y="205" class="p-fraco">youtube.com</text>
+    <circle cx="300" cy="190" r="8" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="300" cy="190" r="4" fill="#8b5cf6"/>
+    <rect x="12" y="160" width="316" height="60" rx="12" class="anel"/>
+
+    <rect x="16" y="226" width="308" height="52" rx="10" class="cartao"/>
+    <text x="34" y="249" class="p-item">Spotify</text>
+    <text x="34" y="267" class="p-fraco">app do computador</text>
+    <circle cx="300" cy="252" r="8" fill="none" stroke="#4a4366" stroke-width="2"/>
+
+    <text x="16" y="304" class="p-rot">QUANDO OUTRO ÁUDIO TOCAR</text>
+    <rect x="16" y="314" width="308" height="34" rx="9" fill="#262143"/>
+    <rect x="20" y="318" width="150" height="26" rx="7" fill="#1d1933"/>
+    <text x="95" y="336" class="p-item" font-size="13" text-anchor="middle">❚❚ Pausar</text>
+    <text x="246" y="336" class="p-fraco" font-size="13" text-anchor="middle">Só abaixar</text>
+  </g>
+</svg>
