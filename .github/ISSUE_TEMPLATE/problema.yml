@@ -1,0 +1,47 @@
+name: Algo não funciona
+description: A música não pausou, não voltou, o ajudante não instala…
+labels: [problema]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar! Antes, dê uma olhada em [Problemas comuns](https://github.com/Fabio-araujo-silva/maestro/blob/main/docs/problemas.md) — talvez a solução já esteja lá.
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: E o que você esperava que acontecesse?
+      placeholder: Ex.: dei play numa aula no Moodle e a música do YouTube não pausou.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir
+      placeholder: |
+        1. Música no YouTube escolhida como "Esta aba"
+        2. Abri ... e dei play
+        3. ...
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options: [Windows 11, Windows 10, macOS, Linux, Outro]
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador e versão
+      placeholder: Ex.: Chrome 131, Edge 131, Brave 1.73
+  - type: dropdown
+    id: fonte
+    attributes:
+      label: Onde está a sua música?
+      options: [Aba do navegador, Spotify do computador, Outro app do computador]
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Diagnóstico
+      description: Configurações do Maestro → Sobre → **Copiar diagnóstico**, e cole aqui.
+      render: json
