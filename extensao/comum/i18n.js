@@ -11,8 +11,8 @@ export function t(chave, subs) {
 
 /**
  * Preenche os elementos marcados:
- *   data-i18n="chave"              → texto
- *   data-i18n-html="chave"         → HTML (só para textos nossos com <b>, <kbd>…)
+ *   data-i18n="nomeDaChave"        → texto
+ *   data-i18n-html="nomeDaChave"   → HTML (só para textos nossos com <b>, <kbd>…)
  *   data-i18n-title / -aria / -placeholder → atributos
  */
 export function traduzirPagina(raiz = document) {
