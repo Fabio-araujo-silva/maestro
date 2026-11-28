@@ -9,7 +9,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Fabio-araujo-silva/maestro/actions/workflows/testes.yml"><img src="https://github.com/Fabio-araujo-silva/maestro/actions/workflows/testes.yml/badge.svg" alt="Testes"></a>
   <img src="https://img.shields.io/badge/Chrome%20·%20Edge%20·%20Brave-Manifest%20V3-8b5cf6" alt="Manifest V3">
   <img src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-sim-22c55e" alt="Windows, macOS e Linux">
   <img src="https://img.shields.io/badge/dados%20coletados-nenhum-22c55e" alt="Nenhum dado coletado">
