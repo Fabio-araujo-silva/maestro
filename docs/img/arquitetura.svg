@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-label="Arquitetura do Maestro: gancho na página, ponte, service worker com o motor, ajudante nativo e o app de música">
+  <defs>
+    <marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b5cf6"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      .fundo { fill: #0f0d17; }
+      .zona { fill: none; stroke: rgba(255,255,255,0.14); stroke-dasharray: 6 6; }
+      .zona-txt { font-size: 12px; font-weight: 700; fill: #8a84ad; letter-spacing: 1.2px; }
+      .caixa { fill: #1d1933; stroke: rgba(255,255,255,0.12); }
+      .caixa-forte { fill: #261f48; stroke: #8b5cf6; stroke-width: 1.5; }
+      .caixa-app { fill: #13283a; stroke: #22d3ee; stroke-width: 1.5; }
+      .nome { font-size: 15px; font-weight: 800; fill: #f3f1ff; }
+      .arq { font-size: 11.5px; fill: #a78bfa; font-family: 'Cascadia Mono', Consolas, Menlo, monospace; }
+      .desc { font-size: 12.5px; fill: #b8b2d9; }
+      .seta { fill: none; stroke: #8b5cf6; stroke-width: 2; marker-end: url(#ponta); }
+      .seta-dupla { fill: none; stroke: #8b5cf6; stroke-width: 2; marker-end: url(#ponta); marker-start: url(#ponta); }
+      .rot { font-size: 11.5px; fill: #c4bdf0; }
+      @keyframes fluxo { to { stroke-dashoffset: -24; } }
+      .vivo { stroke-dasharray: 8 4; animation: fluxo 1s linear infinite; }
+    </style>
+  </defs>
+  <rect width="1000" height="520" rx="20" class="fundo"/>
+
+  <!-- zonas -->
+  <rect x="20" y="20" width="300" height="480" rx="14" class="zona"/>
+  <text x="36" y="44" class="zona-txt">CADA ABA (TODOS OS QUADROS)</text>
+  <rect x="340" y="20" width="330" height="480" rx="14" class="zona"/>
+  <text x="356" y="44" class="zona-txt">EXTENSÃO (SERVICE WORKER)</text>
+  <rect x="690" y="20" width="290" height="480" rx="14" class="zona"/>
+  <text x="706" y="44" class="zona-txt">SEU COMPUTADOR</text>
+
+  <!-- aba -->
+  <rect x="40" y="64" width="260" height="150" rx="12" class="caixa"/>
+  <text x="56" y="90" class="nome">Gancho da página</text>
+  <text x="56" y="108" class="arq">content/gancho-pagina.js · MAIN</text>
+  <text x="56" y="132" class="desc">Vê todo &lt;video&gt;/&lt;audio&gt; tocando</text>
+  <text x="56" y="150" class="desc">com som (até new Audio() e shadow</text>
+  <text x="56" y="168" class="desc">DOM). Faz fade, pausa e retoma</text>
+  <text x="56" y="186" class="desc">usando os botões do próprio site.</text>
+
+  <rect x="40" y="262" width="260" height="110" rx="12" class="caixa"/>
+  <text x="56" y="288" class="nome">Ponte</text>
+  <text x="56" y="306" class="arq">content/ponte.js · ISOLATED</text>
+  <text x="56" y="330" class="desc">Leva “tocando/parei” para a</text>
+  <text x="56" y="348" class="desc">extensão e traz os comandos.</text>
+
+  <path d="M170 214 V262" class="seta-dupla vivo"/>
+  <text x="180" y="244" class="rot">eventos no document</text>
+
+  <rect x="40" y="412" width="260" height="70" rx="12" class="caixa"/>
+  <text x="56" y="438" class="nome">Indicador de som da aba</text>
+  <text x="56" y="460" class="desc">chrome.tabs “audible” (Web Audio…)</text>
+
+  <!-- extensão -->
+  <rect x="360" y="64" width="290" height="190" rx="12" class="caixa-forte"/>
+  <text x="376" y="90" class="nome">Motor</text>
+  <text x="376" y="108" class="arq">background/motor.js</text>
+  <text x="376" y="134" class="desc">Máquina de estados que decide:</text>
+  <text x="376" y="156" class="desc">ocioso → armando → pausando →</text>
+  <text x="376" y="176" class="desc">pausado → aguardando → retomando.</text>
+  <text x="376" y="200" class="desc">Filtra sons curtos, vídeos mudos,</text>
+  <text x="376" y="220" class="desc">o “eco” do indicador de som e</text>
+  <text x="376" y="240" class="desc">respeita quando você dá play.</text>
+
+  <rect x="360" y="282" width="290" height="96" rx="12" class="caixa"/>
+  <text x="376" y="308" class="nome">Fontes</text>
+  <text x="376" y="326" class="arq">background/fontes.js</text>
+  <text x="376" y="350" class="desc">Fonte “aba” → comandos na página</text>
+  <text x="376" y="368" class="desc">Fonte “app” → pedidos ao ajudante</text>
+
+  <rect x="360" y="404" width="290" height="78" rx="12" class="caixa"/>
+  <text x="376" y="430" class="nome">Popup · Configurações · Ícone</text>
+  <text x="376" y="452" class="desc">Estado ao vivo; selo ♪ / ❚❚ / off.</text>
+  <text x="376" y="470" class="desc">Tudo salvo na sessão do navegador.</text>
+
+  <path d="M300 317 H360" class="seta-dupla vivo"/>
+  <text x="304" y="306" class="rot">mensagens</text>
+  <path d="M300 447 C 330 447, 330 210, 360 210" class="seta"/>
+  <path d="M505 254 V282" class="seta-dupla"/>
+
+  <!-- computador -->
+  <rect x="710" y="64" width="250" height="190" rx="12" class="caixa"/>
+  <text x="726" y="90" class="nome">Ajudante</text>
+  <text x="726" y="108" class="arq">ajudante/windows · ajudante/mac</text>
+  <text x="726" y="134" class="desc">Native Messaging (JSON pela</text>
+  <text x="726" y="152" class="desc">entrada/saída padrão).</text>
+  <text x="726" y="178" class="desc">Windows: mídia do sistema +</text>
+  <text x="726" y="196" class="desc">volume por app (Core Audio).</text>
+  <text x="726" y="222" class="desc">Mac: AppleScript do Spotify</text>
+  <text x="726" y="240" class="desc">e do Apple Music.</text>
+
+  <rect x="710" y="300" width="250" height="110" rx="12" class="caixa-app"/>
+  <text x="726" y="328" class="nome">🎵 Spotify / Apple Music</text>
+  <text x="726" y="352" class="desc">Pausa, toca e muda o volume</text>
+  <text x="726" y="370" class="desc">só deste app — nada mais no</text>
+  <text x="726" y="388" class="desc">computador é alterado.</text>
+
+  <path d="M650 330 C 680 330, 680 160, 710 160" class="seta-dupla vivo"/>
+  <text x="656" y="268" class="rot">stdio</text>
+  <path d="M835 254 V300" class="seta-dupla"/>
+</svg>
