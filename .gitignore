@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+# chaves privadas nunca vão pro repositório
+*.pem
+tests/e2e/.perfil-*/
+tests/.tmp/

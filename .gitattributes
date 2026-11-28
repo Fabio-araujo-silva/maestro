@@ -1,0 +1,15 @@
+# Tudo em LF por padrão (scripts do mac quebram com CRLF)
+* text=auto eol=lf
+
+# Scripts do Windows precisam de CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binários
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.wav binary
