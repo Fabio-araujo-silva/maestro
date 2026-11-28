@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Player com Media Session</title>
+<!-- Player que registra play/pause na Media Session e mantém o próprio estado (como Spotify Web). -->
+<button id="b">▶</button>
+<audio id="m" src="/musica.wav" loop preload="auto"></audio>
+<script>
+  window.m = document.getElementById('m');
+  window.estadoDoSite = 'parado';
+  window.chamadasDoSite = [];
+  const tocar = () => { chamadasDoSite.push('play'); estadoDoSite = 'tocando'; return m.play(); };
+  const pausar = () => { chamadasDoSite.push('pause'); estadoDoSite = 'parado'; m.pause(); };
+  navigator.mediaSession.setActionHandler('play', tocar);
+  navigator.mediaSession.setActionHandler('pause', pausar);
+  navigator.mediaSession.metadata = new MediaMetadata({ title: 'Faixa de Teste', artist: 'Banda Maestro' });
+  window.tocar = tocar;
+</script>

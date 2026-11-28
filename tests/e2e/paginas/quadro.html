@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Vídeo em iframe</title>
+<iframe id="q" src="/outro.html" width="400" height="300"></iframe>
+<script>
+  window.tocarNoQuadro = () => document.getElementById('q').contentWindow.v.play();
+  window.pausarNoQuadro = () => document.getElementById('q').contentWindow.v.pause();
+</script>

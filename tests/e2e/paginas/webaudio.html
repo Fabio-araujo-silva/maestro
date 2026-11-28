@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Web Audio</title>
+<!-- Som gerado sem <audio>/<video> (jogos, chamadas): só o "audível" do Chrome percebe. -->
+<script>
+  let ctx, osc;
+  window.ligar = async () => {
+    ctx = new AudioContext();
+    osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    g.gain.value = 0.15;
+    osc.connect(g).connect(ctx.destination);
+    osc.start();
+    await ctx.resume();
+  };
+  window.desligar = () => {
+    osc.stop();
+    ctx.close();
+  };
+</script>

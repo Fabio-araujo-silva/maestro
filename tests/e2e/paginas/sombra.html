@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Áudio em shadow DOM</title>
+<div id="host"></div>
+<script>
+  const raiz = document.getElementById('host').attachShadow({ mode: 'closed' });
+  window.a = document.createElement('audio');
+  a.src = '/outro.wav';
+  raiz.append(a);
+</script>

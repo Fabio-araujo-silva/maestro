@@ -1,0 +1,7 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Áudio fora do DOM</title>
+<!-- new Audio() que nunca entra na página: precisa ser detectado mesmo assim. -->
+<script>
+  window.a = new Audio('/outro.wav');
+</script>
