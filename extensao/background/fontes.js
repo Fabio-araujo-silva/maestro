@@ -82,9 +82,9 @@ export function criarAcoes({ motor, ajudante, mandar, injetar, log = () => {} })
       if (fonte.tipo === 'aba') {
         return comandarAba(fonte.abaId, quadrosAlvo(fonte.abaId, true), 'pausar', { fadeMs }, fadeMs + FOLGA_MS);
       }
-      ajudante.definirManterConectado(true);
+      ajudante.definirManterConectado(true, 'pausa');
       const r = await ajudante.pedir('pausar', { app: fonte.app, fadeMs }, fadeMs + FOLGA_MS + 2000);
-      if (!r.ok) ajudante.definirManterConectado(false);
+      if (!r.ok) ajudante.definirManterConectado(false, 'pausa');
       return r;
     },
 
@@ -100,7 +100,7 @@ export function criarAcoes({ motor, ajudante, mandar, injetar, log = () => {} })
         );
       }
       const r = await ajudante.pedir('tocar', { app: fonte.app, fadeMs, voltarSegundos }, fadeMs + FOLGA_MS + 3000);
-      ajudante.definirManterConectado(false);
+      ajudante.definirManterConectado(false, 'pausa');
       return r;
     },
 
@@ -108,7 +108,7 @@ export function criarAcoes({ motor, ajudante, mandar, injetar, log = () => {} })
       if (fonte.tipo === 'aba') {
         return comandarAba(fonte.abaId, quadrosAlvo(fonte.abaId, true), 'abaixar', { fadeMs, nivel }, fadeMs + FOLGA_MS);
       }
-      ajudante.definirManterConectado(true);
+      ajudante.definirManterConectado(true, 'pausa');
       return ajudante.pedir('abaixar', { app: fonte.app, fadeMs, nivel }, fadeMs + FOLGA_MS + 2000);
     },
 
@@ -117,7 +117,7 @@ export function criarAcoes({ motor, ajudante, mandar, injetar, log = () => {} })
         return comandarAba(fonte.abaId, quadrosAlvo(fonte.abaId, false), 'restaurar', { fadeMs }, fadeMs + FOLGA_MS);
       }
       const r = await ajudante.pedir('restaurar', { app: fonte.app, fadeMs }, fadeMs + FOLGA_MS + 2000);
-      ajudante.definirManterConectado(false);
+      ajudante.definirManterConectado(false, 'pausa');
       return r;
     },
 

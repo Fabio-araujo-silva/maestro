@@ -13,7 +13,8 @@ function montar({ respostas = {}, sumidos = new Set(), ajudanteResp = { ok: true
       pedidosAjudante.push([op, args]);
       return typeof ajudanteResp === 'function' ? ajudanteResp(op, args) : ajudanteResp;
     },
-    definirManterConectado(v) {
+    definirManterConectado(v, motivo) {
+      assert.equal(motivo, 'pausa');
       manter = v;
     },
   };

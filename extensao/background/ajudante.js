@@ -35,7 +35,9 @@ export class Ajudante {
     this.estado = 'desconhecido'; // desconhecido | conectado | ausente | erro
     this.ultimoErro = null;
     this.info = null; // resposta do 'ola' (versão, sistema, apps)
-    this.manterConectado = false;
+    // Motivos para manter o ajudante aberto (ex.: 'fonte' enquanto a música é um app,
+    // 'pausa' enquanto a música está pausada por nós). Sem motivos, fecha quando ocioso.
+    this.motivos = new Set();
     this._timerOcioso = null;
     this._aoMudar = new Set();
   }
@@ -87,11 +89,24 @@ export class Ajudante {
     this._fechar(null);
   }
 
-  /** Enquanto a música estiver pausada pelo app, mantemos o ajudante aberto (resposta rápida). */
-  definirManterConectado(sim) {
-    this.manterConectado = !!sim;
-    if (sim) this._cancelarOcioso();
+  get manterConectado() {
+    return this.motivos.size > 0;
+  }
+
+  /**
+   * Mantém o ajudante aberto enquanto houver algum motivo (resposta em ~10 ms em vez
+   * de ~1 s de partida a frio). Cada parte do código usa o próprio motivo.
+   */
+  definirManterConectado(sim, motivo = 'geral') {
+    if (sim) this.motivos.add(motivo);
+    else this.motivos.delete(motivo);
+    if (this.manterConectado) this._cancelarOcioso();
     else this._agendarOcioso();
+  }
+
+  /** true se há uma conexão aberta agora. */
+  get conectado() {
+    return this.porta !== null;
   }
 
   _garantirPorta() {

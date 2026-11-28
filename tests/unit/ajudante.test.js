@@ -137,3 +137,19 @@ test('ola guarda versão, sistema e apps', async () => {
   assert.ok(mudancas.includes('conectado'));
   a.desconectar();
 });
+
+test('motivos diferentes para manter aberto não se anulam', async () => {
+  const porta = portaFalsa();
+  const a = new Ajudante({ conectar: () => porta, lerErro: () => undefined, ociosoMs: 20 });
+  a.definirManterConectado(true, 'fonte');
+  a.definirManterConectado(true, 'pausa');
+  await a.pedir('ola');
+  a.definirManterConectado(false, 'pausa');
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(porta.desconectada, false, "ainda há o motivo 'fonte'");
+  assert.equal(a.conectado, true);
+  a.definirManterConectado(false, 'fonte');
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(porta.desconectada, true);
+  assert.equal(a.conectado, false);
+});
