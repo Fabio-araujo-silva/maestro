@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-label="Se o Windows mostrar o aviso azul, clique em Mais informações e depois em Executar assim mesmo">
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      .azul { fill: #1f5fa8; }
+      .t1 { font-size: 22px; font-weight: 600; fill: #ffffff; }
+      .t2 { font-size: 14px; fill: #e6eef8; }
+      .link { font-size: 14px; fill: #ffffff; text-decoration: underline; font-weight: 600; }
+      .botao { fill: none; stroke: #ffffff; stroke-width: 1.5; }
+      .botao-txt { font-size: 14px; fill: #ffffff; }
+      .nota { font-size: 13px; fill: #7c2d12; }
+      .nota-forte { font-size: 14px; font-weight: 700; fill: #7c2d12; }
+      .rot { font-size: 13px; font-weight: 700; fill: #4a4366; }
+      .bola { fill: #7c3aed; }
+      .bola-txt { font-size: 16px; font-weight: 800; fill: #fff; }
+      .seta { fill: none; stroke: #7c3aed; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      @keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      .anel { fill: none; stroke: #fbbf24; stroke-width: 3; animation: pulso 1.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- tela 1 -->
+  <text x="20" y="28" class="rot">SE APARECER ISTO…</text>
+  <rect x="20" y="40" width="400" height="360" rx="6" class="azul"/>
+  <text x="44" y="92" class="t1">O Windows protegeu</text>
+  <text x="44" y="120" class="t1">o computador</text>
+  <text x="44" y="158" class="t2">O SmartScreen do Windows Defender</text>
+  <text x="44" y="178" class="t2">impediu a inicialização de um aplicativo</text>
+  <text x="44" y="198" class="t2">não reconhecido.</text>
+  <text x="44" y="232" class="link">Mais informações</text>
+  <rect x="36" y="214" width="138" height="28" rx="6" class="anel"/>
+  <rect x="300" y="350" width="104" height="34" class="botao"/>
+  <text x="352" y="372" class="botao-txt" text-anchor="middle">Não executar</text>
+  <circle cx="196" cy="228" r="15" class="bola"/>
+  <text x="196" y="234" class="bola-txt" text-anchor="middle">1</text>
+
+  <path d="M432 220 H470" class="seta"/>
+  <path d="M460 210 l12 10 l-12 10" class="seta"/>
+
+  <!-- tela 2 -->
+  <text x="480" y="28" class="rot">…DEPOIS:</text>
+  <rect x="480" y="40" width="400" height="360" rx="6" class="azul"/>
+  <text x="504" y="92" class="t1">O Windows protegeu</text>
+  <text x="504" y="120" class="t1">o computador</text>
+  <text x="504" y="162" class="t2">Aplicativo: instalar.cmd</text>
+  <text x="504" y="184" class="t2">Fornecedor: Fornecedor desconhecido</text>
+  <rect x="584" y="350" width="172" height="34" class="botao"/>
+  <text x="670" y="372" class="botao-txt" text-anchor="middle">Executar assim mesmo</text>
+  <rect x="578" y="344" width="184" height="46" rx="4" class="anel"/>
+  <rect x="764" y="350" width="104" height="34" class="botao"/>
+  <text x="816" y="372" class="botao-txt" text-anchor="middle">Não executar</text>
+  <circle cx="556" cy="367" r="15" class="bola"/>
+  <text x="556" y="373" class="bola-txt" text-anchor="middle">2</text>
+
+  <rect x="20" y="414" width="860" height="52" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="40" y="437" class="nota-forte">💡 Por que o aviso?</text>
+  <text x="40" y="456" class="nota">O instalador não tem uma assinatura digital paga. O código é aberto: dá para ler tudo o que ele faz antes de rodar.</text>
+</svg>
