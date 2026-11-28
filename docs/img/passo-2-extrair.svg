@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Passo 2: extraia o arquivo zip. No Windows, botão direito e Extrair tudo; no Mac, dois cliques">
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      .painel { fill: #ffffff; stroke: #d8d5e6; stroke-width: 1.5; }
+      .titulo { font-size: 17px; font-weight: 800; fill: #1b1534; }
+      .sub { font-size: 14px; fill: #7a7497; }
+      .arquivo { font-size: 14px; fill: #1b1534; }
+      .menu { fill: #ffffff; stroke: #cfcbe0; }
+      .menu-item { font-size: 14px; fill: #4a4366; }
+      .menu-forte { font-size: 14px; font-weight: 700; fill: #6d28d9; }
+      .pasta { fill: #fbbf24; }
+      .zip { fill: #a78bfa; }
+      .bola { fill: #7c3aed; }
+      .bola-txt { font-size: 16px; font-weight: 800; fill: #fff; }
+      .seta { fill: none; stroke: #7c3aed; stroke-width: 3; stroke-linecap: round; }
+      @keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .anel { fill: none; stroke: #7c3aed; stroke-width: 2.5; animation: pulso 1.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Windows -->
+  <rect x="10" y="10" width="430" height="400" rx="16" class="painel"/>
+  <text x="34" y="46" class="titulo">Windows</text>
+  <text x="34" y="70" class="sub">Botão direito no arquivo → “Extrair Tudo…”</text>
+  <g transform="translate(40 104)">
+    <rect width="40" height="48" rx="5" class="zip"/>
+    <rect x="16" y="6" width="8" height="30" rx="2" fill="#ede9fe"/>
+    <text x="54" y="30" class="arquivo">Maestro.zip</text>
+  </g>
+  <g transform="translate(150 150)">
+    <rect width="250" height="190" rx="10" class="menu"/>
+    <text x="18" y="34" class="menu-item">Abrir</text>
+    <rect x="8" y="50" width="234" height="36" rx="6" fill="#f3efff"/>
+    <text x="18" y="74" class="menu-forte">Extrair Tudo…</text>
+    <rect x="6" y="48" width="238" height="40" rx="8" class="anel"/>
+    <text x="18" y="114" class="menu-item">Compartilhar</text>
+    <text x="18" y="148" class="menu-item">Copiar como caminho</text>
+    <text x="18" y="178" class="menu-item">Propriedades</text>
+  </g>
+  <circle cx="132" cy="218" r="15" class="bola"/>
+  <text x="132" y="224" class="bola-txt" text-anchor="middle">2</text>
+  <text x="34" y="390" class="sub">Depois clique em “Extrair”. Vai surgir a pasta Maestro.</text>
+
+  <!-- Mac -->
+  <rect x="460" y="10" width="430" height="400" rx="16" class="painel"/>
+  <text x="484" y="46" class="titulo">macOS</text>
+  <text x="484" y="70" class="sub">Dois cliques no arquivo baixado</text>
+  <g transform="translate(520 130)">
+    <rect width="56" height="68" rx="6" class="zip"/>
+    <rect x="22" y="8" width="12" height="42" rx="3" fill="#ede9fe"/>
+    <text x="28" y="96" class="arquivo" text-anchor="middle">Maestro.zip</text>
+  </g>
+  <path d="M600 164 H690" class="seta"/>
+  <path d="M680 154 l12 10 l-12 10" class="seta"/>
+  <g transform="translate(712 126)">
+    <path d="M0 12 a6 6 0 0 1 6 -6 h22 l8 8 h34 a6 6 0 0 1 6 6 v50 a6 6 0 0 1 -6 6 h-64 a6 6 0 0 1 -6 -6 z" class="pasta"/>
+    <text x="38" y="100" class="arquivo" text-anchor="middle">Maestro</text>
+  </g>
+  <text x="484" y="300" class="sub">A pasta aparece ao lado do .zip, em Downloads.</text>
+
+  <rect x="484" y="326" width="384" height="62" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="500" y="352" class="arquivo" font-weight="700">💡 Guarde a pasta Maestro num lugar fixo</text>
+  <text x="500" y="374" class="sub">(ex.: Documentos). O Chrome usa os arquivos dela.</text>
+</svg>
