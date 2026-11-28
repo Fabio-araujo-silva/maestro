@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b6bff"/>
+      <stop offset="0.55" stop-color="#6d4aff"/>
+      <stop offset="1" stop-color="#1fc8e6"/>
+    </linearGradient>
+    <linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1a0b4d" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#fundo)"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#brilho)"/>
+  <g filter="url(#sombra)" fill="#ffffff">
+    <!-- nota musical: cabeça + haste + bandeirola -->
+    <ellipse cx="45" cy="86" rx="15" ry="11.5" transform="rotate(-22 45 86)"/>
+    <rect x="54" y="30" width="8.5" height="58" rx="4.25"/>
+    <path d="M58 30 C 74 34, 86 42, 84 60 C 80 50, 72 46, 62 46 Z"/>
+    <!-- sinal de pausa: a música "dá a vez" -->
+    <rect x="80" y="70" width="8.5" height="26" rx="4.25" opacity="0.95"/>
+    <rect x="94" y="70" width="8.5" height="26" rx="4.25" opacity="0.95"/>
+  </g>
+</svg>
