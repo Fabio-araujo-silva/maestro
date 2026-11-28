@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Windows: dentro da pasta Maestro, abra ajudante, depois windows, e dê dois cliques em instalar.cmd">
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      .janela { fill: #ffffff; stroke: #d8d5e6; stroke-width: 1.5; }
+      .barra { fill: #f3f2f8; }
+      .caminho { font-size: 14px; fill: #1b1534; }
+      .seta-cam { font-size: 14px; fill: #9a94b8; }
+      .item { font-size: 14px; fill: #1b1534; }
+      .tipo { font-size: 13px; fill: #7a7497; }
+      .cab { font-size: 12px; fill: #7a7497; font-weight: 600; }
+      .pasta { fill: #fbbf24; }
+      .engrenagem { fill: #e5e2f0; }
+      .bola { fill: #7c3aed; }
+      .bola-txt { font-size: 16px; font-weight: 800; fill: #fff; }
+      .balao { fill: #1b1534; }
+      .balao-txt { font-size: 14px; font-weight: 700; fill: #fff; }
+      @keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .anel { fill: none; stroke: #7c3aed; stroke-width: 2.5; animation: pulso 1.4s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="10" y="10" width="880" height="380" rx="12" class="janela"/>
+  <path d="M10 22 a12 12 0 0 1 12 -12 h856 a12 12 0 0 1 12 12 v48 h-880 z" class="barra"/>
+  <text x="34" y="46" class="caminho">📁  Documentos</text>
+  <text x="142" y="46" class="seta-cam">›</text>
+  <text x="158" y="46" class="caminho">Maestro</text>
+  <text x="222" y="46" class="seta-cam">›</text>
+  <text x="238" y="46" class="caminho">ajudante</text>
+  <text x="304" y="46" class="seta-cam">›</text>
+  <text x="320" y="46" class="caminho" font-weight="700">windows</text>
+
+  <text x="70" y="102" class="cab">Nome</text>
+  <text x="420" y="102" class="cab">Tipo</text>
+  <rect x="30" y="112" width="840" height="1" fill="#ece9f5"/>
+
+  <g transform="translate(38 126)">
+    <rect width="22" height="26" rx="3" class="engrenagem"/>
+    <text x="32" y="18" class="item">desinstalar.cmd</text>
+    <text x="382" y="18" class="tipo">Script de comandos do Windows</text>
+  </g>
+  <rect x="30" y="166" width="840" height="40" rx="8" fill="#f3efff" stroke="#c4b5fd"/>
+  <g transform="translate(38 173)">
+    <rect width="22" height="26" rx="3" fill="#a78bfa"/>
+    <text x="32" y="18" class="item" font-weight="700">instalar.cmd</text>
+    <text x="382" y="18" class="tipo">Script de comandos do Windows</text>
+  </g>
+  <rect x="26" y="162" width="848" height="48" rx="10" class="anel"/>
+  <g transform="translate(38 220)">
+    <rect width="22" height="26" rx="3" class="engrenagem"/>
+    <text x="32" y="18" class="item">instalar.ps1</text>
+    <text x="382" y="18" class="tipo">(usado pelo instalar.cmd — não precisa abrir)</text>
+  </g>
+  <g transform="translate(38 258)">
+    <rect width="22" height="26" rx="3" class="engrenagem"/>
+    <text x="32" y="18" class="item">maestro-ajudante.cmd · .ps1 · MaestroAudio.cs</text>
+    <text x="382" y="18" class="tipo">(o próprio ajudante)</text>
+  </g>
+
+
+  <g transform="translate(480 324)">
+    <circle cx="16" cy="16" r="16" class="bola"/>
+    <text x="16" y="22" class="bola-txt" text-anchor="middle">1</text>
+    <rect x="38" y="0" width="330" height="32" rx="16" class="balao"/>
+    <text x="203" y="21" class="balao-txt" text-anchor="middle">Dois cliques em instalar.cmd</text>
+  </g>
+</svg>
