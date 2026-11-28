@@ -1,0 +1,443 @@
+{
+  "extName": {
+    "message": "Maestro — your music takes turns"
+  },
+  "extDescription": {
+    "message": "Pauses your music (YouTube or Spotify) when another sound starts and smoothly brings it back when it ends."
+  },
+  "actionTitle": {
+    "message": "Maestro"
+  },
+  "cmdSetSource": {
+    "message": "Use the current tab as music"
+  },
+  "cmdToggle": {
+    "message": "Turn Maestro on/off"
+  },
+  "menuUseTab": {
+    "message": "Use this tab as music"
+  },
+  "menuUseApp": {
+    "message": "Use the desktop app (Spotify)"
+  },
+  "menuRemove": {
+    "message": "Stop using as music"
+  },
+  "aTab": {
+    "message": "a tab"
+  },
+  "somethingElse": {
+    "message": "another sound"
+  },
+  "tipDisabled": {
+    "message": "turned off"
+  },
+  "tipNoSource": {
+    "message": "choose your music"
+  },
+  "tipPaused": {
+    "message": "music paused while “$1” plays"
+  },
+  "tipDucked": {
+    "message": "music lowered while “$1” plays"
+  },
+  "tipWatching": {
+    "message": "watching your music: $1"
+  },
+  "tipError": {
+    "message": "something went wrong — click to see"
+  },
+  "popupTagline": {
+    "message": "your music takes turns"
+  },
+  "popupToggle": {
+    "message": "Turn Maestro on or off"
+  },
+  "popupResumeNow": {
+    "message": "Resume now"
+  },
+  "popupSourceTitle": {
+    "message": "Where is your music?"
+  },
+  "popupThisTab": {
+    "message": "This tab"
+  },
+  "popupDesktopApp": {
+    "message": "desktop app"
+  },
+  "popupTabForbidden": {
+    "message": "Chrome pages can't be used"
+  },
+  "popupTabSwitch": {
+    "message": "switch (now: $1)"
+  },
+  "popupAppClosed": {
+    "message": "$1 is closed"
+  },
+  "popupHelperMissingTitle": {
+    "message": "The helper isn't installed"
+  },
+  "popupHelperMissingText": {
+    "message": "To control the Spotify desktop app, install the helper (1 minute, only once)."
+  },
+  "popupHelperHowTo": {
+    "message": "See how to install →"
+  },
+  "popupPlayingElsewhere": {
+    "message": "Playing in other tabs"
+  },
+  "popupUseThis": {
+    "message": "use"
+  },
+  "popupRemoveSource": {
+    "message": "Stop using as music"
+  },
+  "popupModeTitle": {
+    "message": "When another sound plays"
+  },
+  "popupModePause": {
+    "message": "Pause music"
+  },
+  "popupModeDuck": {
+    "message": "Just lower it"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "popupShortcutHint": {
+    "message": "uses this tab"
+  },
+  "stateOffTitle": {
+    "message": "Maestro is off"
+  },
+  "stateOffText": {
+    "message": "Turn it on above and it will look after your music again."
+  },
+  "stateNoSourceTitle": {
+    "message": "Where is your music?"
+  },
+  "stateNoSourceText": {
+    "message": "Pick below where your music plays: this tab or the desktop app."
+  },
+  "statePausedTitle": {
+    "message": "Music paused"
+  },
+  "stateDuckedTitle": {
+    "message": "Music lowered"
+  },
+  "statePausedText": {
+    "message": "“$1” is playing. When it stops, your music comes back on its own."
+  },
+  "stateComingBackTitle": {
+    "message": "Coming back…"
+  },
+  "stateComingBackText": {
+    "message": "The other sound stopped. Your music is coming back in a moment."
+  },
+  "stateWatchingTitle": {
+    "message": "Watching your music"
+  },
+  "stateWatchingText": {
+    "message": "Playing on $1. If another sound starts, it takes a break."
+  },
+  "stateSourceStoppedText": {
+    "message": "Paused on $1. Hit play whenever you like — Maestro handles the rest."
+  },
+  "errHelperMissing": {
+    "message": "The helper isn't installed on this computer."
+  },
+  "errHelperForbidden": {
+    "message": "The helper was installed for another copy of the extension. Run the installer again."
+  },
+  "errHelperExited": {
+    "message": "The helper closed unexpectedly. Try again; if it keeps happening, reinstall it."
+  },
+  "errHelperFailed": {
+    "message": "Couldn't talk to the helper. Reinstall it and restart Chrome."
+  },
+  "errHelperSlow": {
+    "message": "The helper took too long to answer. Try again."
+  },
+  "errAppNotFound": {
+    "message": "The music app isn't open (or isn't playing anything)."
+  },
+  "errAutomationDenied": {
+    "message": "macOS blocked control of Spotify. Allow it in System Settings → Privacy & Security → Automation."
+  },
+  "errAutoplay": {
+    "message": "Chrome blocked autoplay in this tab. Click once on the music page."
+  },
+  "errNothingPlaying": {
+    "message": "Nothing was playing in the music source."
+  },
+  "errPageSilent": {
+    "message": "The music page didn't answer. Reload its tab."
+  },
+  "errTabForbidden": {
+    "message": "This page can't be used (Chrome pages and the extension store are protected)."
+  },
+  "errGeneric": {
+    "message": "Something went wrong. Please try again."
+  },
+  "optTitle": {
+    "message": "Maestro — Settings"
+  },
+  "optHeading": {
+    "message": "Maestro settings"
+  },
+  "optSubheading": {
+    "message": "Everything here comes tuned already. Change it only if you want to."
+  },
+  "optSaved": {
+    "message": "Saved"
+  },
+  "optNavBehavior": {
+    "message": "Behavior"
+  },
+  "optNavDetection": {
+    "message": "Detection"
+  },
+  "optNavHelper": {
+    "message": "Desktop app"
+  },
+  "optNavShortcuts": {
+    "message": "Shortcuts"
+  },
+  "optNavAbout": {
+    "message": "About"
+  },
+  "optMode": {
+    "message": "When another sound plays"
+  },
+  "optModeHelp": {
+    "message": "Pause stops the music; lower keeps it quietly in the background."
+  },
+  "optDuckLevel": {
+    "message": "Lowered music volume"
+  },
+  "optDuckLevelHelp": {
+    "message": "How much of the original volume remains while the other sound plays."
+  },
+  "optFadeOut": {
+    "message": "Fade out"
+  },
+  "optFadeOutHelp": {
+    "message": "How long the music takes to fade away before pausing."
+  },
+  "optFadeIn": {
+    "message": "Fade in"
+  },
+  "optFadeInHelp": {
+    "message": "How long the music takes to grow back to its normal volume."
+  },
+  "optGrace": {
+    "message": "Wait before resuming"
+  },
+  "optGraceHelp": {
+    "message": "After the other sound stops. Keeps the music from popping in between one video and the next."
+  },
+  "optRewind": {
+    "message": "Rewind a little when resuming"
+  },
+  "optRewindHelp": {
+    "message": "Handy for podcasts and audiobooks: resumes a few seconds before where it stopped."
+  },
+  "optActivation": {
+    "message": "Minimum length of the other sound"
+  },
+  "optActivationHelp": {
+    "message": "The other sound must play this long before we pause (filters accidental clicks)."
+  },
+  "optMinMedia": {
+    "message": "Ignore short sounds"
+  },
+  "optMinMediaHelp": {
+    "message": "Audio shorter than this (notifications, effects) never pauses your music."
+  },
+  "optAnySound": {
+    "message": "React to any browser sound"
+  },
+  "optAnySoundHelp": {
+    "message": "Beyond videos and audio: calls, games and special players."
+  },
+  "optAnySoundMin": {
+    "message": "Minimum length of those sounds"
+  },
+  "optAnySoundMinHelp": {
+    "message": "How much continuous sound counts as “another sound”."
+  },
+  "optIgnored": {
+    "message": "Sites that never pause the music"
+  },
+  "optIgnoredHelp": {
+    "message": "For example, a meeting site where you want to keep background music."
+  },
+  "optIgnoredPlaceholder": {
+    "message": "e.g. meet.google.com"
+  },
+  "optIgnoredEmpty": {
+    "message": "No sites in the list."
+  },
+  "optRemoveSite": {
+    "message": "Remove $1"
+  },
+  "optAdd": {
+    "message": "Add"
+  },
+  "optInstant": {
+    "message": "instant"
+  },
+  "optOff": {
+    "message": "off"
+  },
+  "optHelperIntro": {
+    "message": "To pause Spotify (or another desktop music app), Maestro uses a small helper you install only once."
+  },
+  "optHelperChecking": {
+    "message": "Checking…"
+  },
+  "optHelperRecheck": {
+    "message": "Check again"
+  },
+  "optHelperOk": {
+    "message": "Helper installed and working"
+  },
+  "optHelperOkDetail": {
+    "message": "version $1 · $2"
+  },
+  "optHelperMissing": {
+    "message": "Helper not installed"
+  },
+  "optHelperError": {
+    "message": "The helper didn't answer properly"
+  },
+  "optHelperApp": {
+    "message": "Music app"
+  },
+  "optHelperAppHelp": {
+    "message": "Choose which app Maestro controls. Open the app and press play so it shows up in the list."
+  },
+  "optHelperPlayingNow": {
+    "message": "playing now"
+  },
+  "optHelperTest": {
+    "message": "Test"
+  },
+  "optHelperTestHelp": {
+    "message": "With music playing in the app, pauses for 1 second and resumes."
+  },
+  "optHelperTestButton": {
+    "message": "Test now"
+  },
+  "optHelperTesting": {
+    "message": "Testing…"
+  },
+  "optHelperTestOk": {
+    "message": "It works! The music paused and came back."
+  },
+  "optHelperTestClosed": {
+    "message": "Open the music app and press play before testing."
+  },
+  "optHelperTestPaused": {
+    "message": "Press play in the music app before testing."
+  },
+  "optHelperInstallTitle": {
+    "message": "How to install (1 minute)"
+  },
+  "optHelperWin1": {
+    "message": "Open the Maestro folder you downloaded and go into <b>ajudante</b> → <b>windows</b>."
+  },
+  "optHelperWin2": {
+    "message": "Double-click <b>instalar.cmd</b>."
+  },
+  "optHelperWin3": {
+    "message": "If Windows warns you, click <b>More info</b> → <b>Run anyway</b>."
+  },
+  "optHelperWin4": {
+    "message": "When it says <b>Pronto!</b> (Done!), come back and click <b>Check again</b>."
+  },
+  "optHelperMac1": {
+    "message": "Open the <b>Terminal</b> app (Spotlight: ⌘ + space → “Terminal”)."
+  },
+  "optHelperMac2": {
+    "message": "Type <code>bash </code> (with a space) and drag the file <b>ajudante/mac/instalar.command</b> into the window."
+  },
+  "optHelperMac3": {
+    "message": "Press <b>Enter</b>. When your Mac asks whether Chrome may control Spotify, click <b>OK</b>."
+  },
+  "optHelperMac4": {
+    "message": "Come back and click <b>Check again</b>."
+  },
+  "optHelperGuideWin": {
+    "message": "Illustrated guide (Windows)"
+  },
+  "optHelperGuideMac": {
+    "message": "Illustrated guide (macOS)"
+  },
+  "optChangeShortcuts": {
+    "message": "Change shortcuts"
+  },
+  "optNoShortcut": {
+    "message": "no shortcut"
+  },
+  "optAboutPrivacy": {
+    "message": "collects nothing: everything happens on your computer."
+  },
+  "optAboutRepo": {
+    "message": "Code and documentation"
+  },
+  "optAboutHelp": {
+    "message": "Something not working?"
+  },
+  "optAboutIssue": {
+    "message": "Report a problem"
+  },
+  "optRestore": {
+    "message": "Restore defaults"
+  },
+  "welTitle": {
+    "message": "Welcome to Maestro"
+  },
+  "welHeading": {
+    "message": "Done! Maestro is installed."
+  },
+  "welSub": {
+    "message": "Your music pauses itself when another sound starts — and comes back, smoothly, when it ends."
+  },
+  "welStep1Title": {
+    "message": "Pin Maestro to the toolbar"
+  },
+  "welStep1Text": {
+    "message": "Click the puzzle piece <b>🧩</b> at the top of Chrome, then the pin <b>📌</b> next to “Maestro”."
+  },
+  "welStep2Title": {
+    "message": "Tell it where your music is"
+  },
+  "welStep2Text": {
+    "message": "Open your music (YouTube, YouTube Music…), click the Maestro icon and pick <b>This tab</b>. Using the Spotify desktop app? Pick <b>Spotify</b>."
+  },
+  "welStep3Title": {
+    "message": "That's it. Use Chrome as usual."
+  },
+  "welStep3Text": {
+    "message": "Played a lecture, a video or a voice message? The music fades and pauses. When you stop, it comes back right where it was."
+  },
+  "welLaneMusic": {
+    "message": "Music"
+  },
+  "welLaneOther": {
+    "message": "Other sound"
+  },
+  "welSpotifyTitle": {
+    "message": "Using the Spotify desktop app?"
+  },
+  "welSpotifyText": {
+    "message": "Chrome can't control other programs on its own. Install the helper (1 minute, only once) and you're set."
+  },
+  "welSpotifyButton": {
+    "message": "Install the helper"
+  },
+  "welFooter": {
+    "message": "Tip: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> turns the current tab into your music."
+  }
+}
