@@ -260,11 +260,13 @@ $('link-ajudante').addEventListener('click', (e) => {
 
 // ── Início ──
 (async () => {
+  // ?aba=<id> permite abrir o popup "como se" estivesse sobre outra aba (prints da documentação e testes).
+  const forcada = Number(new URLSearchParams(location.search).get('aba'));
   try {
     const [aba] = await chrome.tabs.query({ active: true, currentWindow: true });
-    abaAtualId = aba?.id ?? null;
+    abaAtualId = forcada || aba?.id || null;
   } catch {
-    abaAtualId = null;
+    abaAtualId = forcada || null;
   }
   await atualizar();
   conectarAoVivo();
