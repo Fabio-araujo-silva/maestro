@@ -10,11 +10,11 @@ import { PADRAO, normalizarConfig } from './config.js';
 import { Ajudante } from './ajudante.js';
 import { criarAcoes } from './fontes.js';
 import { atualizarIcone } from './icone.js';
+import { criarRegistro } from './registro.js';
 
-const DEPURAR = false;
-const log = (...a) => {
-  if (DEPURAR) console.log('[Maestro]', ...a);
-};
+const registro = criarRegistro();
+const log = registro.log;
+log('service worker iniciou');
 
 const ajudante = new Ajudante({ log });
 
@@ -44,8 +44,9 @@ function agendarSalvar() {
     atualizarIcone(estado);
     avisarPopups();
     ajustarVigia(estado);
+    ajustarManterVivo(estado);
     try {
-      await chrome.storage.session.set({ motor: motor.serializar() });
+      await chrome.storage.session.set({ motor: motor.serializar(), registro: registro.linhas() });
     } catch (e) {
       log('não salvou o estado', e);
     }
@@ -53,12 +54,16 @@ function agendarSalvar() {
 }
 
 async function iniciar() {
-  const [{ config }, { motor: salvo }] = await Promise.all([
+  const [{ config }, { motor: salvo, registro: linhasSalvas }] = await Promise.all([
     chrome.storage.sync.get('config'),
-    chrome.storage.session.get('motor'),
+    chrome.storage.session.get(['motor', 'registro']),
   ]);
+  registro.restaurar(linhasSalvas);
   motor.definirConfig(config ?? PADRAO);
-  if (salvo) motor.restaurar(salvo);
+  if (salvo) {
+    motor.restaurar(salvo);
+    log('estado restaurado:', motor.fase, motor.fonte?.tipo ?? 'sem fonte');
+  }
   await sincronizarAbas();
   if (motor.fase !== FASE.OCIOSO) await pedirRelatorios();
   agendarSalvar();
@@ -156,6 +161,20 @@ async function vigiar() {
   }
 }
 
+// Enquanto há uma interrupção em andamento, mantemos o service worker acordado:
+// chamar uma API da extensão a cada 20 s zera o contador de ociosidade do Chrome.
+// Assim a volta da música não depende de o Chrome religar o service worker.
+let manterVivo = 0;
+function ajustarManterVivo(estado) {
+  const precisa = estado.fase !== FASE.OCIOSO;
+  if (precisa && !manterVivo) {
+    manterVivo = setInterval(() => chrome.runtime.getPlatformInfo().catch(() => {}), 20000);
+  } else if (!precisa && manterVivo) {
+    clearInterval(manterVivo);
+    manterVivo = 0;
+  }
+}
+
 chrome.alarms.onAlarm.addListener(async (alarme) => {
   await pronto;
   if (alarme.name === 'vigia') vigiar().catch((e) => log('vigia falhou', e));
@@ -166,7 +185,10 @@ chrome.alarms.onAlarm.addListener(async (alarme) => {
 chrome.tabs.onUpdated.addListener(async (tabId, mudanca, aba) => {
   await pronto;
   const dados = {};
-  if ('audible' in mudanca) dados.audivel = !!mudanca.audible;
+  if ('audible' in mudanca) {
+    dados.audivel = !!mudanca.audible;
+    log(`audível aba=${tabId} ${dados.audivel}`);
+  }
   if (mudanca.mutedInfo) dados.mudo = !!mudanca.mutedInfo.muted;
   if ('title' in mudanca) dados.titulo = mudanca.title ?? '';
   if ('url' in mudanca) dados.url = mudanca.url ?? '';
@@ -214,10 +236,12 @@ async function tratarMensagem(msg, remetente) {
   if (daPagina) {
     switch (msg.tipo) {
       case 'midia':
+        log(`mídia aba=${aba.id} quadro=${remetente.frameId ?? 0} tocando=${!!msg.tocando}`);
         motor.atualizarAba(aba.id, dadosDaAba(aba));
         motor.atualizarQuadro(aba.id, remetente.frameId ?? 0, { tocando: !!msg.tocando, meta: limparMeta(msg.meta) });
         return { ok: true };
       case 'quadro-saiu':
+        log(`quadro saiu aba=${aba.id} quadro=${remetente.frameId ?? 0}`);
         motor.removerQuadro(aba.id, remetente.frameId ?? 0);
         return { ok: true };
       case 'usuario-retomou':
@@ -259,6 +283,22 @@ async function tratarMensagem(msg, remetente) {
       return ajudante.pedir('status', { app: msg.app ?? motor.config.appDesktop }, 4000);
     case 'ajudante-testar':
       return testarApp(msg.app ?? motor.config.appDesktop);
+    case 'diagnostico':
+      return {
+        ok: true,
+        versao: chrome.runtime.getManifest().version,
+        navegador: navigator.userAgent,
+        estado: motor.estado(),
+        config: motor.config,
+        ajudante: ajudante.resumo(),
+        abas: motor.serializar().abas.map(([id, a]) => ({
+          id,
+          audivel: a.audivel,
+          mudo: a.mudo,
+          quadros: a.quadros.map(([q, d]) => [q, d.tocando]),
+        })),
+        registro: registro.linhas(),
+      };
     default:
       return { ok: false, erro: 'mensagem-desconhecida' };
   }
@@ -440,4 +480,4 @@ chrome.runtime.onStartup.addListener(() => {
 // Acesso pelo DevTools do service worker (chrome://extensions → "service worker"):
 //   maestro.motor.estado()  — ver o que o Maestro está pensando
 // Também é usado pelos testes de ponta a ponta.
-globalThis.maestro = { motor, ajudante, usarAba, usarApp, pronto };
+globalThis.maestro = { motor, ajudante, usarAba, usarApp, pronto, registro };

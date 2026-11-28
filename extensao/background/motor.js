@@ -30,8 +30,9 @@ export const FASE = Object.freeze({
 export const ECO_AUDIVEL_MS = 3000;
 
 // Depois de reiniciar (o Chrome desliga o service worker quando está ocioso),
-// esperamos as abas se apresentarem antes de concluir que a interrupção acabou.
-export const AQUECIMENTO_MS = 1200;
+// esperamos um instante para as abas se reapresentarem antes de concluir que a
+// interrupção acabou. O estado das abas é salvo, então isso é só uma margem.
+export const AQUECIMENTO_MS = 400;
 
 const FASES_COM_FONTE_PAUSADA = new Set([FASE.PAUSADO, FASE.AGUARDANDO]);
 
