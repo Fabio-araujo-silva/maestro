@@ -69,6 +69,8 @@ export async function abrirAmbiente({ mudo = true } = {}) {
     '--no-default-browser-check',
   ];
   if (COM_JANELA) args.push('--window-position=-2400,-2400', '--window-size=800,600');
+  // Nos servidores de integração contínua (Linux), o Chrome não tem a sandbox disponível.
+  if (process.env.CI) args.push('--no-sandbox');
   // Saída de áudio falsa: nada sai nas caixas de som, mas o Chrome continua medindo o "audível" das abas.
   if (mudo) args.push('--disable-audio-output');
   const navegador = await puppeteer.launch({
