@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Passo 3: digite chrome://extensions na barra de endereço e ligue o Modo do desenvolvedor">
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      .janela { fill: #ffffff; stroke: #d8d5e6; stroke-width: 1.5; }
+      .barra { fill: #eeecf5; }
+      .endereco { fill: #ffffff; stroke: #7c3aed; stroke-width: 2; }
+      .url { font-size: 16px; fill: #1b1534; font-weight: 600; }
+      .h1 { font-size: 22px; font-weight: 700; fill: #1b1534; }
+      .p { font-size: 14px; fill: #4a4366; }
+      .cartao { fill: #f7f6fb; stroke: #e5e2f0; }
+      .bola { fill: #7c3aed; }
+      .bola-txt { font-size: 16px; font-weight: 800; fill: #fff; }
+      .balao { fill: #1b1534; }
+      .balao-txt { font-size: 14px; font-weight: 700; fill: #fff; }
+      .cursor { fill: #1b1534; }
+      @keyframes piscar { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .caret { animation: piscar 1s step-end infinite; fill: #7c3aed; }
+      @keyframes ligar { 0%, 30% { transform: translateX(0); } 50%, 100% { transform: translateX(20px); } }
+      @keyframes cor { 0%, 30% { fill: #c9c5d9; } 50%, 100% { fill: #7c3aed; } }
+      .trilho { animation: cor 3s ease-in-out infinite alternate; }
+      .botao-liga { animation: ligar 3s ease-in-out infinite alternate; }
+      @keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .anel { fill: none; stroke: #7c3aed; stroke-width: 2.5; animation: pulso 1.4s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="10" y="10" width="880" height="380" rx="16" class="janela"/>
+  <path d="M10 26 a16 16 0 0 1 16 -16 h848 a16 16 0 0 1 16 16 v44 h-880 z" class="barra"/>
+  <circle cx="34" cy="40" r="6" fill="#ff5f57"/><circle cx="54" cy="40" r="6" fill="#febc2e"/><circle cx="74" cy="40" r="6" fill="#28c840"/>
+  <rect x="100" y="24" width="520" height="32" rx="16" class="endereco"/>
+  <text x="122" y="46" class="url">chrome://extensions</text>
+  <rect x="279" y="31" width="2" height="18" class="caret"/>
+
+  <g transform="translate(640 22)">
+    <circle cx="16" cy="18" r="16" class="bola"/>
+    <text x="16" y="24" class="bola-txt" text-anchor="middle">1</text>
+    <rect x="38" y="2" width="196" height="32" rx="16" class="balao"/>
+    <text x="136" y="23" class="balao-txt" text-anchor="middle">Digite e aperte Enter</text>
+  </g>
+
+  <text x="44" y="122" class="h1">Extensões</text>
+  <!-- modo do desenvolvedor -->
+  <text x="626" y="122" class="p" font-weight="600">Modo do desenvolvedor</text>
+  <g transform="translate(800 106)">
+    <rect width="44" height="24" rx="12" class="trilho"/>
+    <circle cx="12" cy="12" r="9" fill="#fff" class="botao-liga"/>
+  </g>
+  <rect x="612" y="96" width="246" height="40" rx="10" class="anel"/>
+  <g transform="translate(612 152)">
+    <circle cx="16" cy="16" r="16" class="bola"/>
+    <text x="16" y="22" class="bola-txt" text-anchor="middle">2</text>
+    <rect x="38" y="0" width="208" height="32" rx="16" class="balao"/>
+    <text x="142" y="21" class="balao-txt" text-anchor="middle">Ligue este botão</text>
+  </g>
+
+  <rect x="44" y="210" width="380" height="140" rx="12" class="cartao"/>
+  <rect x="64" y="232" width="40" height="40" rx="10" fill="#e5e2f0"/>
+  <rect x="118" y="236" width="180" height="12" rx="6" fill="#dcd8ea"/>
+  <rect x="118" y="258" width="250" height="10" rx="5" fill="#e8e5f2"/>
+  <rect x="464" y="210" width="380" height="140" rx="12" class="cartao"/>
+  <rect x="484" y="232" width="40" height="40" rx="10" fill="#e5e2f0"/>
+  <rect x="538" y="236" width="150" height="12" rx="6" fill="#dcd8ea"/>
+  <rect x="538" y="258" width="230" height="10" rx="5" fill="#e8e5f2"/>
+  <text x="450" y="378" class="p" text-anchor="middle">(Edge: edge://extensions · Brave: brave://extensions)</text>
+</svg>
