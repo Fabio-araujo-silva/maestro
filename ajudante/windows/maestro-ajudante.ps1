@@ -130,12 +130,13 @@ function Get-Faixa($sessao) {
 $script:NomesIniciar = $null
 function Get-NomeAmigavel([string]$aumid) {
   if ($aumid -match 'spotify') { return 'Spotify' }
+  if ($aumid -like '*.exe') { return [IO.Path]::GetFileNameWithoutExtension($aumid) }
+  # Apps da Microsoft Store: o nome bonito vem do Menu Iniciar (consulta lenta, feita uma vez).
   if ($null -eq $script:NomesIniciar) {
     $script:NomesIniciar = @{}
     try { foreach ($a in Get-StartApps) { $script:NomesIniciar[$a.AppID] = $a.Name } } catch { }
   }
   if ($script:NomesIniciar.ContainsKey($aumid)) { return $script:NomesIniciar[$aumid] }
-  if ($aumid -like '*.exe') { return [IO.Path]::GetFileNameWithoutExtension($aumid) }
   $pacote = (($aumid -split '!')[0] -split '_')[0]
   return ($pacote -split '\.')[-1]
 }
