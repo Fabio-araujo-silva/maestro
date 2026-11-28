@@ -1,0 +1,443 @@
+{
+  "extName": {
+    "message": "Maestro — sua música dá a vez"
+  },
+  "extDescription": {
+    "message": "Pausa sua música (YouTube ou Spotify) quando outro áudio começa e devolve ela suavemente quando ele termina."
+  },
+  "actionTitle": {
+    "message": "Maestro"
+  },
+  "cmdSetSource": {
+    "message": "Usar a aba atual como música"
+  },
+  "cmdToggle": {
+    "message": "Ligar/desligar o Maestro"
+  },
+  "menuUseTab": {
+    "message": "Usar esta aba como música"
+  },
+  "menuUseApp": {
+    "message": "Usar o app do computador (Spotify)"
+  },
+  "menuRemove": {
+    "message": "Parar de usar como música"
+  },
+  "aTab": {
+    "message": "uma aba"
+  },
+  "somethingElse": {
+    "message": "outro áudio"
+  },
+  "tipDisabled": {
+    "message": "desligado"
+  },
+  "tipNoSource": {
+    "message": "escolha qual é a sua música"
+  },
+  "tipPaused": {
+    "message": "música pausada enquanto “$1” toca"
+  },
+  "tipDucked": {
+    "message": "música abaixada enquanto “$1” toca"
+  },
+  "tipWatching": {
+    "message": "de olho na música: $1"
+  },
+  "tipError": {
+    "message": "algo deu errado — clique para ver"
+  },
+  "popupTagline": {
+    "message": "sua música dá a vez"
+  },
+  "popupToggle": {
+    "message": "Ligar ou desligar o Maestro"
+  },
+  "popupResumeNow": {
+    "message": "Voltar agora"
+  },
+  "popupSourceTitle": {
+    "message": "Qual é a sua música?"
+  },
+  "popupThisTab": {
+    "message": "Esta aba"
+  },
+  "popupDesktopApp": {
+    "message": "app do computador"
+  },
+  "popupTabForbidden": {
+    "message": "páginas do Chrome não podem ser usadas"
+  },
+  "popupTabSwitch": {
+    "message": "trocar (hoje: $1)"
+  },
+  "popupAppClosed": {
+    "message": "$1 está fechado"
+  },
+  "popupHelperMissingTitle": {
+    "message": "Falta instalar o ajudante"
+  },
+  "popupHelperMissingText": {
+    "message": "Para controlar o Spotify do computador, instale o ajudante (1 minuto, uma vez só)."
+  },
+  "popupHelperHowTo": {
+    "message": "Ver como instalar →"
+  },
+  "popupPlayingElsewhere": {
+    "message": "Tocando em outras abas"
+  },
+  "popupUseThis": {
+    "message": "usar"
+  },
+  "popupRemoveSource": {
+    "message": "Parar de usar como música"
+  },
+  "popupModeTitle": {
+    "message": "Quando outro áudio tocar"
+  },
+  "popupModePause": {
+    "message": "Pausar música"
+  },
+  "popupModeDuck": {
+    "message": "Só abaixar"
+  },
+  "popupSettings": {
+    "message": "Configurações"
+  },
+  "popupShortcutHint": {
+    "message": "usa esta aba"
+  },
+  "stateOffTitle": {
+    "message": "Maestro desligado"
+  },
+  "stateOffText": {
+    "message": "Ligue no botão acima para ele voltar a cuidar da sua música."
+  },
+  "stateNoSourceTitle": {
+    "message": "Qual é a sua música?"
+  },
+  "stateNoSourceText": {
+    "message": "Escolha abaixo onde sua música toca: esta aba ou o app do computador."
+  },
+  "statePausedTitle": {
+    "message": "Música pausada"
+  },
+  "stateDuckedTitle": {
+    "message": "Música abaixada"
+  },
+  "statePausedText": {
+    "message": "“$1” está tocando. Quando parar, sua música volta sozinha."
+  },
+  "stateComingBackTitle": {
+    "message": "Voltando…"
+  },
+  "stateComingBackText": {
+    "message": "O outro áudio parou. Sua música volta em instantes."
+  },
+  "stateWatchingTitle": {
+    "message": "De olho na sua música"
+  },
+  "stateWatchingText": {
+    "message": "Tocando em $1. Se outro áudio começar, ela dá a vez."
+  },
+  "stateSourceStoppedText": {
+    "message": "Pausada em $1. Dê play quando quiser — o Maestro cuida do resto."
+  },
+  "errHelperMissing": {
+    "message": "O ajudante não está instalado neste computador."
+  },
+  "errHelperForbidden": {
+    "message": "O ajudante foi instalado para outra cópia da extensão. Rode o instalador de novo."
+  },
+  "errHelperExited": {
+    "message": "O ajudante fechou sozinho. Tente de novo; se repetir, reinstale."
+  },
+  "errHelperFailed": {
+    "message": "Não consegui conversar com o ajudante. Reinstale e reinicie o Chrome."
+  },
+  "errHelperSlow": {
+    "message": "O ajudante demorou para responder. Tente de novo."
+  },
+  "errAppNotFound": {
+    "message": "O app de música não está aberto (ou não está tocando nada)."
+  },
+  "errAutomationDenied": {
+    "message": "O macOS bloqueou o controle do Spotify. Libere em Ajustes do Sistema → Privacidade e Segurança → Automação."
+  },
+  "errAutoplay": {
+    "message": "O Chrome bloqueou o play automático nesta aba. Clique uma vez na página da música."
+  },
+  "errNothingPlaying": {
+    "message": "Nada estava tocando na fonte."
+  },
+  "errPageSilent": {
+    "message": "A página da música não respondeu. Recarregue a aba dela."
+  },
+  "errTabForbidden": {
+    "message": "Essa página não pode ser usada (páginas do Chrome e a loja de extensões são protegidas)."
+  },
+  "errGeneric": {
+    "message": "Algo deu errado. Tente de novo."
+  },
+  "optTitle": {
+    "message": "Maestro — Configurações"
+  },
+  "optHeading": {
+    "message": "Configurações do Maestro"
+  },
+  "optSubheading": {
+    "message": "Tudo aqui já vem ajustado. Mexa só se quiser."
+  },
+  "optSaved": {
+    "message": "Salvo"
+  },
+  "optNavBehavior": {
+    "message": "Comportamento"
+  },
+  "optNavDetection": {
+    "message": "Detecção"
+  },
+  "optNavHelper": {
+    "message": "App do computador"
+  },
+  "optNavShortcuts": {
+    "message": "Atalhos"
+  },
+  "optNavAbout": {
+    "message": "Sobre"
+  },
+  "optMode": {
+    "message": "Quando outro áudio tocar"
+  },
+  "optModeHelp": {
+    "message": "Pausar para a música de vez; abaixar deixa ela baixinho, de fundo."
+  },
+  "optDuckLevel": {
+    "message": "Volume da música abaixada"
+  },
+  "optDuckLevelHelp": {
+    "message": "Quanto do volume original sobra enquanto o outro áudio toca."
+  },
+  "optFadeOut": {
+    "message": "Suavidade ao sair"
+  },
+  "optFadeOutHelp": {
+    "message": "Tempo para a música sumir antes de pausar."
+  },
+  "optFadeIn": {
+    "message": "Suavidade ao voltar"
+  },
+  "optFadeInHelp": {
+    "message": "Tempo para a música crescer de volta ao volume normal."
+  },
+  "optGrace": {
+    "message": "Espera antes de voltar"
+  },
+  "optGraceHelp": {
+    "message": "Depois que o outro áudio para. Evita a música voltar entre um vídeo e o próximo."
+  },
+  "optRewind": {
+    "message": "Voltar um pouquinho ao retomar"
+  },
+  "optRewindHelp": {
+    "message": "Útil para podcasts e audiolivros: retoma alguns segundos antes de onde parou."
+  },
+  "optActivation": {
+    "message": "Tempo mínimo do outro áudio"
+  },
+  "optActivationHelp": {
+    "message": "O outro áudio precisa tocar por isso antes de pausarmos (filtra cliques sem querer)."
+  },
+  "optMinMedia": {
+    "message": "Ignorar sons curtos"
+  },
+  "optMinMediaHelp": {
+    "message": "Áudios mais curtos que isso (notificações, efeitos) não pausam a música."
+  },
+  "optAnySound": {
+    "message": "Reagir a qualquer som do navegador"
+  },
+  "optAnySoundHelp": {
+    "message": "Além de vídeos e áudios: chamadas, jogos e players especiais."
+  },
+  "optAnySoundMin": {
+    "message": "Duração mínima desses sons"
+  },
+  "optAnySoundMinHelp": {
+    "message": "Quanto tempo de som contínuo conta como “outro áudio”."
+  },
+  "optIgnored": {
+    "message": "Sites que nunca pausam a música"
+  },
+  "optIgnoredHelp": {
+    "message": "Exemplo: um site de reuniões onde você quer manter a música de fundo."
+  },
+  "optIgnoredPlaceholder": {
+    "message": "ex.: meet.google.com"
+  },
+  "optIgnoredEmpty": {
+    "message": "Nenhum site na lista."
+  },
+  "optRemoveSite": {
+    "message": "Remover $1"
+  },
+  "optAdd": {
+    "message": "Adicionar"
+  },
+  "optInstant": {
+    "message": "na hora"
+  },
+  "optOff": {
+    "message": "desligado"
+  },
+  "optHelperIntro": {
+    "message": "Para pausar o Spotify (ou outro app de música do computador), o Maestro usa um ajudante pequeno instalado uma única vez."
+  },
+  "optHelperChecking": {
+    "message": "Verificando…"
+  },
+  "optHelperRecheck": {
+    "message": "Verificar de novo"
+  },
+  "optHelperOk": {
+    "message": "Ajudante instalado e funcionando"
+  },
+  "optHelperOkDetail": {
+    "message": "versão $1 · $2"
+  },
+  "optHelperMissing": {
+    "message": "Ajudante não instalado"
+  },
+  "optHelperError": {
+    "message": "O ajudante não respondeu direito"
+  },
+  "optHelperApp": {
+    "message": "App de música"
+  },
+  "optHelperAppHelp": {
+    "message": "Escolha qual app o Maestro controla. Abra o app e dê play para ele aparecer na lista."
+  },
+  "optHelperPlayingNow": {
+    "message": "tocando agora"
+  },
+  "optHelperTest": {
+    "message": "Testar"
+  },
+  "optHelperTestHelp": {
+    "message": "Com a música tocando no app, pausa por 1 segundo e devolve."
+  },
+  "optHelperTestButton": {
+    "message": "Testar agora"
+  },
+  "optHelperTesting": {
+    "message": "Testando…"
+  },
+  "optHelperTestOk": {
+    "message": "Funcionou! A música pausou e voltou."
+  },
+  "optHelperTestClosed": {
+    "message": "Abra o app de música e dê play antes de testar."
+  },
+  "optHelperTestPaused": {
+    "message": "Dê play no app de música antes de testar."
+  },
+  "optHelperInstallTitle": {
+    "message": "Como instalar (1 minuto)"
+  },
+  "optHelperWin1": {
+    "message": "Abra a pasta do Maestro que você baixou e entre em <b>ajudante</b> → <b>windows</b>."
+  },
+  "optHelperWin2": {
+    "message": "Dê dois cliques em <b>instalar.cmd</b>."
+  },
+  "optHelperWin3": {
+    "message": "Se o Windows avisar, clique em <b>Mais informações</b> → <b>Executar assim mesmo</b>."
+  },
+  "optHelperWin4": {
+    "message": "Quando aparecer <b>Pronto!</b>, volte aqui e clique em <b>Verificar de novo</b>."
+  },
+  "optHelperMac1": {
+    "message": "Abra o app <b>Terminal</b> (Spotlight: ⌘ + espaço → “Terminal”)."
+  },
+  "optHelperMac2": {
+    "message": "Digite <code>bash </code> (com espaço) e arraste o arquivo <b>ajudante/mac/instalar.command</b> para a janela."
+  },
+  "optHelperMac3": {
+    "message": "Aperte <b>Enter</b>. Quando o Mac perguntar se o Chrome pode controlar o Spotify, clique em <b>OK</b>."
+  },
+  "optHelperMac4": {
+    "message": "Volte aqui e clique em <b>Verificar de novo</b>."
+  },
+  "optHelperGuideWin": {
+    "message": "Guia ilustrado (Windows)"
+  },
+  "optHelperGuideMac": {
+    "message": "Guia ilustrado (macOS)"
+  },
+  "optChangeShortcuts": {
+    "message": "Mudar atalhos"
+  },
+  "optNoShortcut": {
+    "message": "sem atalho"
+  },
+  "optAboutPrivacy": {
+    "message": "não coleta nada: tudo acontece no seu computador."
+  },
+  "optAboutRepo": {
+    "message": "Código e documentação"
+  },
+  "optAboutHelp": {
+    "message": "Algo não funciona?"
+  },
+  "optAboutIssue": {
+    "message": "Relatar um problema"
+  },
+  "optRestore": {
+    "message": "Restaurar padrões"
+  },
+  "welTitle": {
+    "message": "Bem-vindo ao Maestro"
+  },
+  "welHeading": {
+    "message": "Pronto! O Maestro está instalado."
+  },
+  "welSub": {
+    "message": "Sua música pausa sozinha quando outro áudio começa — e volta, suave, quando ele termina."
+  },
+  "welStep1Title": {
+    "message": "Fixe o Maestro na barra"
+  },
+  "welStep1Text": {
+    "message": "Clique na peça de quebra-cabeça <b>🧩</b> no canto de cima do Chrome e depois no alfinete <b>📌</b> ao lado de “Maestro”."
+  },
+  "welStep2Title": {
+    "message": "Diga qual é a sua música"
+  },
+  "welStep2Text": {
+    "message": "Abra a música (YouTube, YouTube Music…), clique no ícone do Maestro e escolha <b>Esta aba</b>. Usa o Spotify do computador? Escolha <b>Spotify</b>."
+  },
+  "welStep3Title": {
+    "message": "Só isso. Use normalmente."
+  },
+  "welStep3Text": {
+    "message": "Deu play numa aula, num vídeo ou num áudio do WhatsApp Web? A música abaixa e pausa. Quando você parar, ela volta de onde estava."
+  },
+  "welLaneMusic": {
+    "message": "Música"
+  },
+  "welLaneOther": {
+    "message": "Outro áudio"
+  },
+  "welSpotifyTitle": {
+    "message": "Usa o Spotify do computador?"
+  },
+  "welSpotifyText": {
+    "message": "O Chrome não consegue mexer em outros programas sozinho. Instale o ajudante (1 minuto, uma vez só) e pronto."
+  },
+  "welSpotifyButton": {
+    "message": "Instalar o ajudante"
+  },
+  "welFooter": {
+    "message": "Dica: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> transforma a aba atual na sua música."
+  }
+}
