@@ -76,6 +76,19 @@ Outros cuidados:
 - Depois de pausar, o volume original é devolvido ao elemento **60 ms depois** (150 ms nos apps), quando o buffer de áudio já esvaziou. Sem isso, dá para ouvir um "tic" no volume cheio.
 - Sites com controles próprios de mídia (registrados na *Media Session*, como Spotify Web e SoundCloud) são pausados **pelos botões do próprio site**, para a interface deles continuar certa. Se o site não tiver, o Maestro usa `pause()`/`play()` no elemento.
 
+## Números medidos
+
+Medidos com o YouTube de verdade (dois vídeos, um como música e outro como "aula") no Chrome, com as configurações padrão. Para repetir: `MAESTRO_E2E_JANELA=1 npm run validar:youtube`.
+
+| O quê | Resultado |
+| --- | --- |
+| Do play na aula até a música estar pausada | **≈ 0,7 s** (250 ms de atraso de ativação + 350 ms de fade + a pausa) |
+| Posição da música | pausou em **11,49 s**, ficou parada a aula inteira, retomou de **11,49 s** |
+| Do fim da aula até a música voltar | **≈ 1,5 s** (a tolerância) |
+| Fade de volta | 0,005 → 0,007 → 0,018 → 0,058 → 0,183 → 0,417 → **0,506** em ≈ 0,9 s |
+| Volume final | exatamente o de antes (0,506, o volume normalizado do YouTube) |
+| Ajudante do Windows, primeira resposta | ≈ 0,9 s (partida a frio); depois ≈ 10 ms por comando |
+
 ## Sobrevivendo ao Manifest V3
 
 Extensões modernas do Chrome rodam num *service worker* que o Chrome **desliga sozinho depois de ~30 s sem eventos**. Uma aula de 50 minutos é bem mais que isso. O Maestro lida com isso em três camadas:
