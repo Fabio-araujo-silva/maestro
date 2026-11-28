@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="A janela do instalador mostra as etapas e termina com Pronto!">
+  <defs>
+    <style>
+      text { font-family: 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 15px; }
+      .titulo-jan { font-family: 'Segoe UI', -apple-system, Arial, sans-serif; font-size: 13px; fill: #c8c8d0; }
+      .roxo { fill: #d58cff; }
+      .cinza { fill: #7f7f8f; }
+      .ciano { fill: #4fd1e8; }
+      .verde { fill: #4ade80; }
+      .branco { fill: #e8e8ee; }
+      @keyframes digitar { 0% { opacity: 0; } 100% { opacity: 1; } }
+      .l { opacity: 0; animation: digitar 0.01s forwards; }
+    </style>
+  </defs>
+  <rect x="10" y="10" width="880" height="360" rx="10" fill="#0c0c10"/>
+  <rect x="10" y="10" width="880" height="36" rx="10" fill="#1d1d26"/>
+  <rect x="10" y="36" width="880" height="10" fill="#1d1d26"/>
+  <text x="30" y="34" class="titulo-jan">Maestro - instalar ajudante</text>
+  <text x="836" y="34" class="titulo-jan">—  ✕</text>
+
+  <text x="30" y="84" class="roxo l" style="animation-delay:0.2s">  ♪ Maestro — instalando o ajudante do Spotify</text>
+  <text x="30" y="106" class="cinza l" style="animation-delay:0.3s">  ─────────────────────────────────────────────</text>
+  <text x="30" y="132" class="l" style="animation-delay:0.6s"><tspan class="ciano">  → </tspan><tspan class="branco">Copiando arquivos…</tspan></text>
+  <text x="30" y="154" class="l" style="animation-delay:1.0s"><tspan class="verde">  √ </tspan><tspan class="branco">Arquivos em C:\Users\você\AppData\Local\Maestro\ajudante</tspan></text>
+  <text x="30" y="176" class="l" style="animation-delay:1.3s"><tspan class="ciano">  → </tspan><tspan class="branco">Criando o manifesto…</tspan></text>
+  <text x="30" y="198" class="l" style="animation-delay:1.5s"><tspan class="verde">  √ </tspan><tspan class="branco">Manifesto criado</tspan></text>
+  <text x="30" y="220" class="l" style="animation-delay:1.8s"><tspan class="ciano">  → </tspan><tspan class="branco">Avisando os navegadores…</tspan></text>
+  <text x="30" y="242" class="l" style="animation-delay:2.0s"><tspan class="verde">  √ </tspan><tspan class="branco">Chrome, Edge, Brave, Vivaldi e Chromium configurados</tspan></text>
+  <text x="30" y="264" class="l" style="animation-delay:2.3s"><tspan class="ciano">  → </tspan><tspan class="branco">Testando (a primeira vez demora alguns segundos)…</tspan></text>
+  <text x="30" y="286" class="l" style="animation-delay:3.6s"><tspan class="verde">  √ </tspan><tspan class="branco">Controle de mídia e de volume funcionando</tspan></text>
+  <text x="30" y="308" class="l" style="animation-delay:3.8s"><tspan class="verde">  √ </tspan><tspan class="branco">Spotify encontrado</tspan></text>
+  <text x="30" y="344" class="l" style="animation-delay:4.2s"><tspan class="verde" font-weight="700">  Pronto! </tspan><tspan class="branco">Volte ao Chrome, abra o Maestro e escolha “Spotify”.</tspan></text>
+</svg>
