@@ -10,7 +10,10 @@
     "test:host": "node --test \"tests/host/**/*.test.js\"",
     "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/**/*.test.js\"",
     "lint": "node scripts/verificar.mjs",
-    "build": "node scripts/empacotar.mjs"
+    "build": "node scripts/empacotar.mjs",
+    "validar:youtube": "node scripts/validar-youtube.mjs",
+    "capturas": "node scripts/capturas.mjs",
+    "icones": "node scripts/gerar-icones.mjs"
   },
   "engines": {
     "node": ">=20"
