@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Mac: no Terminal, digite bash e um espaço, arraste o arquivo instalar.command para a janela e aperte Enter">
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; }
+      .term { fill: #1e1e24; }
+      .barra-t { fill: #2c2c34; }
+      .titulo-t { font-size: 13px; fill: #b8b8c4; }
+      .prompt { fill: #4ade80; }
+      .cmd { fill: #f0f0f5; }
+      .caminho { fill: #fbbf24; }
+      .finder { fill: #ffffff; stroke: #d8d5e6; }
+      .finder-barra { fill: #f3f2f8; }
+      .item { font-size: 14px; fill: #1b1534; }
+      .fraco { font-size: 13px; fill: #7a7497; }
+      .bola { fill: #7c3aed; }
+      .bola-txt { font-size: 16px; font-weight: 800; fill: #fff; }
+      .balao { fill: #1b1534; }
+      .balao-txt { font-size: 14px; font-weight: 700; fill: #fff; }
+      .rastro { fill: none; stroke: #7c3aed; stroke-width: 2.5; stroke-dasharray: 6 6; }
+      @keyframes arrastar { 0%, 10% { transform: translate(0, 0); opacity: 1; } 55% { transform: translate(-330px, -142px); opacity: 1; } 60%, 100% { transform: translate(-330px, -142px); opacity: 0; } }
+      .arrastado { animation: arrastar 4s ease-in-out infinite; }
+      @keyframes aparecer { 0%, 58% { opacity: 0; } 62%, 100% { opacity: 1; } }
+      .colado { animation: aparecer 4s ease-in-out infinite; }
+      @keyframes piscar { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .caret { fill: #f0f0f5; animation: piscar 1s step-end infinite; }
+    </style>
+  </defs>
+
+  <!-- Terminal -->
+  <rect x="10" y="10" width="560" height="260" rx="12" class="term"/>
+  <path d="M10 22 a12 12 0 0 1 12 -12 h536 a12 12 0 0 1 12 12 v18 h-560 z" class="barra-t"/>
+  <circle cx="30" cy="25" r="6" fill="#ff5f57"/><circle cx="50" cy="25" r="6" fill="#febc2e"/><circle cx="70" cy="25" r="6" fill="#28c840"/>
+  <text x="290" y="30" class="titulo-t" text-anchor="middle">Terminal — bash</text>
+  <text x="30" y="80" class="mono"><tspan class="prompt">você@Mac ~ % </tspan><tspan class="cmd">bash </tspan></text>
+  <text x="30" y="106" class="mono colado"><tspan class="caminho">/Users/você/Documents/Maestro/ajudante/mac/</tspan></text>
+  <text x="30" y="128" class="mono colado"><tspan class="caminho">instalar.command</tspan></text>
+  <rect x="190" y="114" width="9" height="18" class="caret"/>
+
+  <g transform="translate(30 190)">
+    <circle cx="16" cy="16" r="16" class="bola"/>
+    <text x="16" y="22" class="bola-txt" text-anchor="middle">1</text>
+    <rect x="38" y="0" width="230" height="32" rx="16" class="balao"/>
+    <text x="153" y="21" class="balao-txt" text-anchor="middle">Digite bash e um espaço</text>
+  </g>
+
+  <!-- Finder -->
+  <rect x="600" y="120" width="290" height="230" rx="12" class="finder"/>
+  <path d="M600 132 a12 12 0 0 1 12 -12 h266 a12 12 0 0 1 12 12 v26 h-290 z" class="finder-barra"/>
+  <text x="620" y="145" class="fraco">‹ ›  mac</text>
+  <g transform="translate(626 180)">
+    <rect width="22" height="26" rx="3" fill="#a78bfa"/>
+    <text x="34" y="18" class="item" font-weight="700">instalar.command</text>
+  </g>
+  <g transform="translate(626 222)">
+    <rect width="22" height="26" rx="3" fill="#e5e2f0"/>
+    <text x="34" y="18" class="item">desinstalar.command</text>
+  </g>
+  <g transform="translate(626 264)">
+    <rect width="22" height="26" rx="3" fill="#e5e2f0"/>
+    <text x="34" y="18" class="item">maestro-ajudante.js</text>
+  </g>
+  <path d="M620 196 C 520 196, 420 160, 330 130" class="rastro"/>
+  <g class="arrastado" transform="translate(626 180)">
+    <rect width="22" height="26" rx="3" fill="#7c3aed" opacity="0.85"/>
+    <text x="16" y="44" font-size="26">👆</text>
+  </g>
+
+  <g transform="translate(600 364)">
+    <circle cx="16" cy="16" r="16" class="bola"/>
+    <text x="16" y="22" class="bola-txt" text-anchor="middle">2</text>
+    <rect x="38" y="0" width="252" height="32" rx="16" class="balao"/>
+    <text x="164" y="21" class="balao-txt" text-anchor="middle">Arraste o arquivo para lá</text>
+  </g>
+  <g transform="translate(30 300)">
+    <circle cx="16" cy="16" r="16" class="bola"/>
+    <text x="16" y="22" class="bola-txt" text-anchor="middle">3</text>
+    <rect x="38" y="0" width="160" height="32" rx="16" class="balao"/>
+    <text x="118" y="21" class="balao-txt" text-anchor="middle">Aperte Enter ⏎</text>
+    <text x="0" y="74" class="fraco">Não precisa de senha de administrador.</text>
+    <text x="0" y="94" class="fraco">O Terminal fica em Aplicativos › Utilitários (ou ⌘ + espaço → “Terminal”).</text>
+  </g>
+</svg>
