@@ -62,7 +62,7 @@
       "description": "__MSG_cmdSetSource__"
     },
     "ligar-desligar": {
-      "suggested_key": { "default": "Alt+Shift+P" },
+      "suggested_key": { "default": "Alt+Shift+O" },
       "description": "__MSG_cmdToggle__"
     }
   }
