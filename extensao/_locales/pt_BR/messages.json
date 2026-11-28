@@ -442,5 +442,17 @@
   },
   "popupTabSwitchShort": {
     "message": "usar esta: $1"
+  },
+  "optCopyDiagnostics": {
+    "message": "Copiar diagnóstico"
+  },
+  "optCopied": {
+    "message": "Copiado!"
+  },
+  "optDiagnosticsHelp": {
+    "message": "O diagnóstico ajuda a entender problemas: cole-o num relato. Ele não contém nada sobre os sites além do título das abas envolvidas."
+  },
+  "optCopyManually": {
+    "message": "Copie o diagnóstico abaixo:"
   }
 }

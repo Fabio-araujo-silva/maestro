@@ -258,7 +258,12 @@
             ·
             <a href="https://github.com/Fabio-araujo-silva/maestro/issues/new" target="_blank" rel="noopener" data-i18n="optAboutIssue">Relatar um problema</a>
           </p>
-          <button id="restaurar" class="botao fantasma" data-i18n="optRestore">Restaurar padrões</button>
+          <div class="botoes-sobre">
+            <button id="copiar-diagnostico" class="botao" data-i18n="optCopyDiagnostics">Copiar diagnóstico</button>
+            <button id="restaurar" class="botao fantasma" data-i18n="optRestore">Restaurar padrões</button>
+            <span id="diagnostico-copiado" class="etiqueta ok escondido" data-i18n="optCopied">Copiado!</span>
+          </div>
+          <p class="explicacao pequena" data-i18n="optDiagnosticsHelp">O diagnóstico ajuda a entender problemas: cole-o num relato. Ele não contém nada sobre os sites além do título das abas envolvidas.</p>
         </section>
       </div>
     </main>

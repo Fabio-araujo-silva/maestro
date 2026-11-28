@@ -304,3 +304,15 @@ select {
 .links {
   color: var(--texto-3);
 }
+
+.botoes-sobre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.explicacao.pequena {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--texto-3);
+}

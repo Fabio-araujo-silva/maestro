@@ -105,6 +105,21 @@ $('restaurar').addEventListener('click', async () => {
   }
 });
 
+$('copiar-diagnostico').addEventListener('click', async () => {
+  const r = await enviar({ tipo: 'diagnostico' });
+  const texto = ['```json', JSON.stringify(r, null, 2), '```'].join('\n');
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch {
+    // Sem permissão de área de transferência: mostra para copiar à mão.
+    window.prompt(t('optCopyManually'), texto);
+    return;
+  }
+  const selo = $('diagnostico-copiado');
+  selo.classList.remove('escondido');
+  setTimeout(() => selo.classList.add('escondido'), 2000);
+});
+
 // ───────────── ajudante ─────────────
 
 async function verificarAjudante() {

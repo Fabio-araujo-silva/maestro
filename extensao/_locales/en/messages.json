@@ -442,5 +442,17 @@
   },
   "popupTabSwitchShort": {
     "message": "use this one: $1"
+  },
+  "optCopyDiagnostics": {
+    "message": "Copy diagnostics"
+  },
+  "optCopied": {
+    "message": "Copied!"
+  },
+  "optDiagnosticsHelp": {
+    "message": "Diagnostics help us understand problems: paste them into a report. They contain nothing about websites besides the titles of the tabs involved."
+  },
+  "optCopyManually": {
+    "message": "Copy the diagnostics below:"
   }
 }
