@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>lofi para estudar 📚 — YouTube</title>
+<!-- Página de demonstração usada nas capturas de tela da documentação. -->
+<audio id="m" src="/musica.wav" loop preload="auto"></audio>
+<script>
+  window.m = document.getElementById('m');
+  m.volume = 0.8;
+  navigator.mediaSession.metadata = new MediaMetadata({ title: 'lofi para estudar 📚', artist: 'Maestro Beats' });
+</script>
