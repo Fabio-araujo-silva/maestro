@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="Passo 5: clique na peça de quebra-cabeça e no alfinete ao lado do Maestro para fixá-lo na barra">
+  <defs>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#1fc8e6"/>
+    </linearGradient>
+    <style>
+      text { font-family: 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      .janela { fill: #ffffff; stroke: #d8d5e6; stroke-width: 1.5; }
+      .barra { fill: #eeecf5; }
+      .endereco { fill: #ffffff; stroke: #d8d5e6; }
+      .icone-barra { fill: none; stroke: #4a4366; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+      .menu { fill: #ffffff; stroke: #cfcbe0; filter: drop-shadow(0 8px 18px rgba(27, 21, 52, 0.2)); }
+      .titulo { font-size: 15px; font-weight: 700; fill: #1b1534; }
+      .item { font-size: 14px; fill: #1b1534; }
+      .fraco { font-size: 13px; fill: #7a7497; }
+      .bola { fill: #7c3aed; }
+      .bola-txt { font-size: 16px; font-weight: 800; fill: #fff; }
+      .balao { fill: #1b1534; }
+      .balao-txt { font-size: 14px; font-weight: 700; fill: #fff; }
+      .alfinete { fill: none; stroke: #7c3aed; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      @keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .anel { fill: none; stroke: #7c3aed; stroke-width: 2.5; animation: pulso 1.4s ease-in-out infinite; }
+      @keyframes surgir { 0%, 55% { opacity: 0; } 70%, 100% { opacity: 1; } }
+      .fixado { animation: surgir 4s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="10" y="10" width="880" height="360" rx="16" class="janela"/>
+  <path d="M10 26 a16 16 0 0 1 16 -16 h848 a16 16 0 0 1 16 16 v44 h-880 z" class="barra"/>
+  <circle cx="34" cy="40" r="6" fill="#ff5f57"/><circle cx="54" cy="40" r="6" fill="#febc2e"/><circle cx="74" cy="40" r="6" fill="#28c840"/>
+  <rect x="100" y="24" width="560" height="32" rx="16" class="endereco"/>
+
+  <!-- ícone do Maestro já fixado (aparece depois) -->
+  <g class="fixado" transform="translate(690 28)">
+    <rect width="24" height="24" rx="6" fill="url(#logo)"/>
+    <text x="12" y="17" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">♪</text>
+  </g>
+  <!-- quebra-cabeça -->
+  <g transform="translate(730 28)">
+    <path d="M5 4h5a3 3 0 1 1 6 0h4v6a3 3 0 1 1 0 6v5H5z" class="icone-barra"/>
+  </g>
+  <circle cx="742" cy="40" r="18" class="anel"/>
+  <circle cx="790" cy="40" r="10" fill="#c9c5d9"/>
+
+  <g transform="translate(540 70)">
+    <circle cx="16" cy="16" r="16" class="bola"/>
+    <text x="16" y="22" class="bola-txt" text-anchor="middle">1</text>
+    <rect x="38" y="0" width="200" height="32" rx="16" class="balao"/>
+    <text x="138" y="21" class="balao-txt" text-anchor="middle">Peça de quebra-cabeça</text>
+  </g>
+
+  <!-- menu de extensões -->
+  <g transform="translate(520 118)">
+    <rect width="330" height="200" rx="12" class="menu"/>
+    <text x="20" y="34" class="titulo">Extensões</text>
+    <text x="20" y="56" class="fraco">Acesso total</text>
+    <rect x="12" y="70" width="306" height="46" rx="8" fill="#f3efff"/>
+    <rect x="24" y="80" width="26" height="26" rx="7" fill="url(#logo)"/>
+    <text x="37" y="98" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">♪</text>
+    <text x="62" y="98" class="item" font-weight="600">Maestro — sua música dá a vez</text>
+    <g transform="translate(286 82)">
+      <path d="M6 2h8l-1 6 4 4H3l4-4z M10 12v8" class="alfinete"/>
+    </g>
+    <circle cx="296" cy="93" r="18" class="anel"/>
+    <rect x="24" y="134" width="26" height="26" rx="7" fill="#e5e2f0"/>
+    <rect x="62" y="142" width="160" height="10" rx="5" fill="#e5e2f0"/>
+    <text x="20" y="188" class="fraco">⚙ Gerenciar extensões</text>
+  </g>
+  <g transform="translate(470 330)">
+    <circle cx="16" cy="16" r="16" class="bola"/>
+    <text x="16" y="22" class="bola-txt" text-anchor="middle">2</text>
+    <rect x="38" y="0" width="330" height="32" rx="16" class="balao"/>
+    <text x="203" y="21" class="balao-txt" text-anchor="middle">Alfinete: o ícone fica sempre à vista</text>
+  </g>
+
+  <text x="44" y="130" class="titulo">Para que serve?</text>
+  <text x="44" y="158" class="fraco">Fixado na barra, o ícone do Maestro</text>
+  <text x="44" y="178" class="fraco">mostra o que ele está fazendo:</text>
+  <text x="44" y="214" class="item">♪  de olho na sua música</text>
+  <text x="44" y="244" class="item">❚❚  música pausada por outro áudio</text>
+  <text x="44" y="274" class="item">off  desligado</text>
+</svg>
