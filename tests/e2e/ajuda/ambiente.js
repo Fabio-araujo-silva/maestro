@@ -9,7 +9,8 @@ import { gerarWav } from './wav.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const RAIZ = path.resolve(aqui, '..', '..', '..');
-export const EXTENSAO = path.join(RAIZ, 'extensao');
+// MAESTRO_EXTENSAO permite testar outra cópia (ex.: a pasta extraída do Maestro.zip publicado).
+export const EXTENSAO = process.env.MAESTRO_EXTENSAO || path.join(RAIZ, 'extensao');
 const PAGINAS = path.join(aqui, '..', 'paginas');
 
 const AUDIOS = {
