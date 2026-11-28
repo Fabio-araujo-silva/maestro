@@ -81,8 +81,8 @@ export async function abrirAmbiente({ mudo = true } = {}) {
     (t) => t.type() === 'service_worker' && t.url().endsWith('background/service-worker.js'),
     { timeout: 20000 },
   );
-  const sw = await alvoSw.worker();
-  await sw.evaluate(() => globalThis.maestro.pronto);
+  // Logo após instalar, o Chrome às vezes reinicia o service worker: procuramos um que responda.
+  const sw = await workerVivo(navegador);
 
   const url = (p) => `http://127.0.0.1:${porta}/${p}`;
 
@@ -96,7 +96,7 @@ export async function abrirAmbiente({ mudo = true } = {}) {
 
   async function idDaAba(pagina) {
     const alvo = pagina.url();
-    return sw.evaluate(async (u) => (await chrome.tabs.query({})).find((t) => t.url === u)?.id, alvo);
+    return amb.noSw(async (u) => (await chrome.tabs.query({})).find((t) => t.url === u)?.id, alvo);
   }
 
   async function fechar() {
@@ -106,7 +106,39 @@ export async function abrirAmbiente({ mudo = true } = {}) {
   }
 
   const idExtensao = new URL(alvoSw.url()).hostname;
-  return { navegador, sw, url, abrir, idDaAba, fechar, idExtensao };
+  const amb = { navegador, sw, url, abrir, idDaAba, fechar, idExtensao };
+  /** Avalia no service worker; se ele foi reiniciado pelo Chrome, acha o novo e tenta de novo. */
+  amb.noSw = async (fn, ...args) => {
+    try {
+      return await comLimite(amb.sw.evaluate(fn, ...args), 8000);
+    } catch {
+      amb.sw = await workerVivo(navegador);
+      return amb.sw.evaluate(fn, ...args);
+    }
+  };
+  return amb;
+}
+
+function comLimite(promessa, ms) {
+  return Promise.race([promessa, new Promise((_, falha) => setTimeout(() => falha(new Error('tempo esgotado')), ms))]);
+}
+
+export async function workerVivo(navegador, limiteMs = 30000) {
+  const fim = Date.now() + limiteMs;
+  while (Date.now() < fim) {
+    for (const alvo of navegador.targets()) {
+      if (alvo.type() !== 'service_worker' || !alvo.url().endsWith('background/service-worker.js')) continue;
+      try {
+        const w = await comLimite(alvo.worker(), 2000);
+        await comLimite(w.evaluate(() => globalThis.maestro.pronto), 4000);
+        return w;
+      } catch {
+        /* alvo velho ou ainda iniciando */
+      }
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error('nenhum service worker do Maestro respondeu');
 }
 
 /** Espera uma condição (avaliada no Node) virar verdadeira. */
