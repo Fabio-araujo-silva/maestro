@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Na primeira pausa o Mac pergunta se o Google Chrome pode controlar o Spotify: clique em OK">
+  <defs>
+    <style>
+      text { font-family: -apple-system, 'SF Pro Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .fundo { fill: #eceaf3; }
+      .dialogo { fill: #f7f7f9; stroke: #d0cedb; filter: drop-shadow(0 14px 30px rgba(27, 21, 52, 0.28)); }
+      .t { font-size: 15px; font-weight: 700; fill: #1b1534; }
+      .p { font-size: 13px; fill: #4a4366; }
+      .ok { fill: #2f7cf6; }
+      .ok-txt { font-size: 14px; font-weight: 600; fill: #fff; }
+      .nao { fill: #ffffff; stroke: #cfcbe0; }
+      .nao-txt { font-size: 14px; fill: #1b1534; }
+      .bola { fill: #7c3aed; }
+      .bola-txt { font-size: 16px; font-weight: 800; fill: #fff; }
+      .balao { fill: #1b1534; }
+      .balao-txt { font-size: 14px; font-weight: 700; fill: #fff; }
+      .lado { font-size: 14px; fill: #4a4366; }
+      .lado-forte { font-size: 15px; font-weight: 700; fill: #1b1534; }
+      @keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      .anel { fill: none; stroke: #7c3aed; stroke-width: 3; animation: pulso 1.4s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="10" y="10" width="880" height="380" rx="16" class="fundo"/>
+
+  <g transform="translate(60 60)">
+    <rect width="380" height="270" rx="14" class="dialogo"/>
+    <g transform="translate(160 26)">
+      <rect width="60" height="60" rx="14" fill="#e5e2f0"/>
+      <text x="30" y="40" font-size="28" text-anchor="middle">⚙️</text>
+    </g>
+    <text x="190" y="118" class="t" text-anchor="middle">“Google Chrome” quer acesso para</text>
+    <text x="190" y="138" class="t" text-anchor="middle">controlar “Spotify”.</text>
+    <text x="190" y="166" class="p" text-anchor="middle">Permitir este acesso dará acesso a documentos</text>
+    <text x="190" y="184" class="p" text-anchor="middle">e dados em “Spotify” e a realizar ações nesse app.</text>
+    <rect x="24" y="210" width="160" height="38" rx="8" class="nao"/>
+    <text x="104" y="234" class="nao-txt" text-anchor="middle">Não Permitir</text>
+    <rect x="196" y="210" width="160" height="38" rx="8" class="ok"/>
+    <text x="276" y="234" class="ok-txt" text-anchor="middle">OK</text>
+    <rect x="190" y="204" width="172" height="50" rx="11" class="anel"/>
+  </g>
+
+  <g transform="translate(486 80)">
+    <circle cx="16" cy="16" r="16" class="bola"/>
+    <text x="16" y="22" class="bola-txt" text-anchor="middle">!</text>
+    <rect x="38" y="0" width="200" height="32" rx="16" class="balao"/>
+    <text x="138" y="21" class="balao-txt" text-anchor="middle">Clique em OK</text>
+    <text x="0" y="72" class="lado-forte">Por que isso aparece?</text>
+    <text x="0" y="98" class="lado">O Mac protege seus apps: o Maestro só pode</text>
+    <text x="0" y="118" class="lado">pausar e tocar o Spotify com a sua licença.</text>
+    <text x="0" y="138" class="lado">Ele não lê nem envia nada.</text>
+    <text x="0" y="176" class="lado-forte">Clicou em “Não Permitir” sem querer?</text>
+    <text x="0" y="202" class="lado">Ajustes do Sistema › Privacidade e Segurança</text>
+    <text x="0" y="222" class="lado">› Automação › Google Chrome › ligue “Spotify”.</text>
+  </g>
+</svg>
