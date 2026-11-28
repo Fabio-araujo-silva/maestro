@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="optTitle">Maestro — Configurações</title>
+    <link rel="icon" href="../icones/icone-32.png" />
+    <link rel="stylesheet" href="../comum/tema.css" />
+    <link rel="stylesheet" href="opcoes.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="largura">
+        <img src="../icones/icone-128.png" alt="" width="44" height="44" />
+        <div>
+          <h1 data-i18n="optHeading">Configurações do Maestro</h1>
+          <p data-i18n="optSubheading">Tudo aqui já vem ajustado. Mexa só se quiser.</p>
+        </div>
+        <span id="salvo" class="etiqueta ok escondido" data-i18n="optSaved">Salvo</span>
+      </div>
+    </header>
+
+    <main class="largura">
+      <nav class="indice" aria-label="Seções">
+        <a href="#comportamento" data-i18n="optNavBehavior">Comportamento</a>
+        <a href="#deteccao" data-i18n="optNavDetection">Detecção</a>
+        <a href="#ajudante" data-i18n="optNavHelper">App do computador</a>
+        <a href="#atalhos" data-i18n="optNavShortcuts">Atalhos</a>
+        <a href="#sobre" data-i18n="optNavAbout">Sobre</a>
+      </nav>
+
+      <div class="conteudo">
+        <!-- ───────── Comportamento ───────── -->
+        <section id="comportamento" class="cartao">
+          <h2 data-i18n="optNavBehavior">Comportamento</h2>
+
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="optMode">Quando outro áudio tocar</strong>
+              <span data-i18n="optModeHelp">Pausar para a música de vez; abaixar deixa ela baixinho, de fundo.</span>
+            </div>
+            <div class="segmentos" role="group">
+              <button data-modo="pausar" aria-pressed="true" data-i18n="popupModePause">Pausar música</button>
+              <button data-modo="abaixar" aria-pressed="false" data-i18n="popupModeDuck">Só abaixar</button>
+            </div>
+          </div>
+
+          <div class="linha" data-so-modo="abaixar">
+            <div class="rotulo">
+              <strong data-i18n="optDuckLevel">Volume da música abaixada</strong>
+              <span data-i18n="optDuckLevelHelp">Quanto do volume original sobra enquanto o outro áudio toca.</span>
+            </div>
+            <div class="controle">
+              <input type="range" data-chave="volumeAbaixado" min="0" max="0.6" step="0.05" />
+              <output data-saida="volumeAbaixado" data-formato="porcento"></output>
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="optFadeOut">Suavidade ao sair</strong>
+              <span data-i18n="optFadeOutHelp">Tempo para a música sumir antes de pausar.</span>
+            </div>
+            <div class="controle">
+              <input type="range" data-chave="fadeSaidaMs" min="0" max="2000" step="50" />
+              <output data-saida="fadeSaidaMs" data-formato="ms"></output>
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="optFadeIn">Suavidade ao voltar</strong>
+              <span data-i18n="optFadeInHelp">Tempo para a música crescer de volta ao volume normal.</span>
+            </div>
+            <div class="controle">
+              <input type="range" data-chave="fadeEntradaMs" min="0" max="4000" step="100" />
+              <output data-saida="fadeEntradaMs" data-formato="ms"></output>
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="optGrace">Espera antes de voltar</strong>
+              <span data-i18n="optGraceHelp">Depois que o outro áudio para. Evita a música voltar entre um vídeo e o próximo.</span>
+            </div>
+            <div class="controle">
+              <input type="range" data-chave="toleranciaMs" min="0" max="10000" step="250" />
+              <output data-saida="toleranciaMs" data-formato="s"></output>
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="optRewind">Voltar um pouquinho ao retomar</strong>
+              <span data-i18n="optRewindHelp">Útil para podcasts e audiolivros: retoma alguns segundos antes de onde parou.</span>
+            </div>
+            <div class="controle">
+              <input type="range" data-chave="voltarSegundos" min="0" max="15" step="1" />
+              <output data-saida="voltarSegundos" data-formato="seg"></output>
+            </div>
+          </div>
+        </section>
+
+        <!-- ───────── Detecção ───────── -->
+        <section id="deteccao" class="cartao">
+          <h2 data-i18n="optNavDetection">Detecção</h2>
+
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="optActivation">Tempo mínimo do outro áudio</strong>
+              <span data-i18n="optActivationHelp">O outro áudio precisa tocar por isso antes de pausarmos (filtra cliques sem querer).</span>
+            </div>
+            <div class="controle">
+              <input type="range" data-chave="atrasoAtivacaoMs" min="0" max="2000" step="50" />
+              <output data-saida="atrasoAtivacaoMs" data-formato="ms"></output>
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="optMinMedia">Ignorar sons curtos</strong>
+              <span data-i18n="optMinMediaHelp">Áudios mais curtos que isso (notificações, efeitos) não pausam a música.</span>
+            </div>
+            <div class="controle">
+              <input type="range" data-chave="duracaoMinimaMidiaS" min="0" max="15" step="1" />
+              <output data-saida="duracaoMinimaMidiaS" data-formato="seg"></output>
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="optAnySound">Reagir a qualquer som do navegador</strong>
+              <span data-i18n="optAnySoundHelp">Além de vídeos e áudios: chamadas, jogos e players especiais.</span>
+            </div>
+            <label class="interruptor">
+              <input type="checkbox" data-chave="detectarQualquerSom" role="switch" />
+              <span class="trilho"></span>
+            </label>
+          </div>
+
+          <div class="linha" data-so-qualquer-som>
+            <div class="rotulo">
+              <strong data-i18n="optAnySoundMin">Duração mínima desses sons</strong>
+              <span data-i18n="optAnySoundMinHelp">Quanto tempo de som contínuo conta como “outro áudio”.</span>
+            </div>
+            <div class="controle">
+              <input type="range" data-chave="somMinimoMs" min="0" max="5000" step="100" />
+              <output data-saida="somMinimoMs" data-formato="s"></output>
+            </div>
+          </div>
+
+          <div class="linha coluna">
+            <div class="rotulo">
+              <strong data-i18n="optIgnored">Sites que nunca pausam a música</strong>
+              <span data-i18n="optIgnoredHelp">Exemplo: um site de reuniões onde você quer manter a música de fundo.</span>
+            </div>
+            <form id="form-site" class="adicionar">
+              <input id="novo-site" type="text" data-i18n-placeholder="optIgnoredPlaceholder" placeholder="ex.: meet.google.com" autocomplete="off" spellcheck="false" />
+              <button class="botao" type="submit" data-i18n="optAdd">Adicionar</button>
+            </form>
+            <ul id="lista-sites" class="lista-sites"></ul>
+          </div>
+        </section>
+
+        <!-- ───────── App do computador ───────── -->
+        <section id="ajudante" class="cartao">
+          <h2 data-i18n="optNavHelper">App do computador</h2>
+          <p class="explicacao" data-i18n="optHelperIntro">
+            Para pausar o Spotify (ou outro app de música do computador), o Maestro usa um ajudante pequeno instalado uma única vez.
+          </p>
+
+          <div id="ajudante-estado" class="estado-ajudante">
+            <div class="estado-icone" aria-hidden="true"></div>
+            <div class="estado-textos">
+              <strong id="ajudante-titulo" data-i18n="optHelperChecking">Verificando…</strong>
+              <span id="ajudante-detalhe"></span>
+            </div>
+            <button id="ajudante-verificar" class="botao" data-i18n="optHelperRecheck">Verificar de novo</button>
+          </div>
+
+          <div id="ajudante-ok" class="escondido">
+            <div class="linha">
+              <div class="rotulo">
+                <strong data-i18n="optHelperApp">App de música</strong>
+                <span data-i18n="optHelperAppHelp">Escolha qual app o Maestro controla. Abra o app e dê play para ele aparecer na lista.</span>
+              </div>
+              <select id="ajudante-app"></select>
+            </div>
+            <div class="linha">
+              <div class="rotulo">
+                <strong data-i18n="optHelperTest">Testar</strong>
+                <span data-i18n="optHelperTestHelp">Com a música tocando no app, pausa por 1 segundo e devolve.</span>
+              </div>
+              <button id="ajudante-testar" class="botao principal" data-i18n="optHelperTestButton">Testar agora</button>
+            </div>
+            <p id="ajudante-teste-resultado" class="resultado"></p>
+          </div>
+
+          <div id="ajudante-instalar" class="instalar escondido">
+            <h3 data-i18n="optHelperInstallTitle">Como instalar (1 minuto)</h3>
+            <div class="sistemas">
+              <article>
+                <h4>Windows</h4>
+                <ol>
+                  <li data-i18n-html="optHelperWin1">Abra a pasta do Maestro que você baixou e entre em <b>ajudante</b> → <b>windows</b>.</li>
+                  <li data-i18n-html="optHelperWin2">Dê dois cliques em <b>instalar.cmd</b>.</li>
+                  <li data-i18n-html="optHelperWin3">Se o Windows avisar, clique em <b>Mais informações</b> → <b>Executar assim mesmo</b>.</li>
+                  <li data-i18n-html="optHelperWin4">Quando aparecer <b>Pronto!</b>, volte aqui e clique em <b>Verificar de novo</b>.</li>
+                </ol>
+              </article>
+              <article>
+                <h4>macOS</h4>
+                <ol>
+                  <li data-i18n-html="optHelperMac1">Abra o app <b>Terminal</b> (Spotlight: ⌘ + espaço → “Terminal”).</li>
+                  <li data-i18n-html="optHelperMac2">Digite <code>bash </code> (com espaço) e arraste o arquivo <b>ajudante/mac/instalar.command</b> para a janela.</li>
+                  <li data-i18n-html="optHelperMac3">Aperte <b>Enter</b>. Quando o Mac perguntar se o Chrome pode controlar o Spotify, clique em <b>OK</b>.</li>
+                  <li data-i18n-html="optHelperMac4">Volte aqui e clique em <b>Verificar de novo</b>.</li>
+                </ol>
+              </article>
+            </div>
+            <p class="ajuda-extra">
+              <a href="https://github.com/Fabio-araujo-silva/maestro/blob/main/docs/ajudante-windows.md" target="_blank" rel="noopener" data-i18n="optHelperGuideWin">Guia ilustrado (Windows)</a>
+              ·
+              <a href="https://github.com/Fabio-araujo-silva/maestro/blob/main/docs/ajudante-mac.md" target="_blank" rel="noopener" data-i18n="optHelperGuideMac">Guia ilustrado (macOS)</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- ───────── Atalhos ───────── -->
+        <section id="atalhos" class="cartao">
+          <h2 data-i18n="optNavShortcuts">Atalhos</h2>
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="cmdSetSource">Usar a aba atual como música</strong>
+            </div>
+            <span id="atalho-definir-fonte" class="teclas"></span>
+          </div>
+          <div class="linha">
+            <div class="rotulo">
+              <strong data-i18n="cmdToggle">Ligar/desligar o Maestro</strong>
+            </div>
+            <span id="atalho-ligar-desligar" class="teclas"></span>
+          </div>
+          <button id="mudar-atalhos" class="botao" data-i18n="optChangeShortcuts">Mudar atalhos</button>
+        </section>
+
+        <!-- ───────── Sobre ───────── -->
+        <section id="sobre" class="cartao">
+          <h2 data-i18n="optNavAbout">Sobre</h2>
+          <p>
+            <strong>Maestro</strong> <span id="versao"></span> ·
+            <span data-i18n="optAboutPrivacy">não coleta nada: tudo acontece no seu computador.</span>
+          </p>
+          <p class="links">
+            <a href="https://github.com/Fabio-araujo-silva/maestro" target="_blank" rel="noopener" data-i18n="optAboutRepo">Código e documentação</a>
+            ·
+            <a href="https://github.com/Fabio-araujo-silva/maestro/blob/main/docs/problemas.md" target="_blank" rel="noopener" data-i18n="optAboutHelp">Algo não funciona?</a>
+            ·
+            <a href="https://github.com/Fabio-araujo-silva/maestro/issues/new" target="_blank" rel="noopener" data-i18n="optAboutIssue">Relatar um problema</a>
+          </p>
+          <button id="restaurar" class="botao fantasma" data-i18n="optRestore">Restaurar padrões</button>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="opcoes.js"></script>
+  </body>
+</html>
