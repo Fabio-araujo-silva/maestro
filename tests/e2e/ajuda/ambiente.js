@@ -53,6 +53,10 @@ function servir() {
   return new Promise((ok) => servidor.listen(0, '127.0.0.1', () => ok(servidor)));
 }
 
+// Em modo headless o Chrome não calcula o "audível" das abas. Para testar isso,
+// rode com MAESTRO_E2E_JANELA=1 (abre uma janela fora da tela; o som continua mudo).
+export const COM_JANELA = process.env.MAESTRO_E2E_JANELA === '1';
+
 export async function abrirAmbiente({ mudo = true } = {}) {
   const servidor = await servir();
   const porta = servidor.address().port;
@@ -64,9 +68,11 @@ export async function abrirAmbiente({ mudo = true } = {}) {
     '--no-first-run',
     '--no-default-browser-check',
   ];
-  if (mudo) args.push('--mute-audio');
+  if (COM_JANELA) args.push('--window-position=-2400,-2400', '--window-size=800,600');
+  // Saída de áudio falsa: nada sai nas caixas de som, mas o Chrome continua medindo o "audível" das abas.
+  if (mudo) args.push('--disable-audio-output');
   const navegador = await puppeteer.launch({
-    headless: true,
+    headless: !COM_JANELA,
     userDataDir: perfil,
     args,
     enableExtensions: true,
@@ -99,7 +105,8 @@ export async function abrirAmbiente({ mudo = true } = {}) {
     await rm(perfil, { recursive: true, force: true }).catch(() => {});
   }
 
-  return { navegador, sw, url, abrir, idDaAba, fechar };
+  const idExtensao = new URL(alvoSw.url()).hostname;
+  return { navegador, sw, url, abrir, idDaAba, fechar, idExtensao };
 }
 
 /** Espera uma condição (avaliada no Node) virar verdadeira. */

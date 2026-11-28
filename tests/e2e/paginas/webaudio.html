@@ -8,7 +8,7 @@
     ctx = new AudioContext();
     osc = ctx.createOscillator();
     const g = ctx.createGain();
-    g.gain.value = 0.15;
+    g.gain.value = 0.003; // ~ -50 dBFS: o Chrome considera audível, mas quase não se ouve
     osc.connect(g).connect(ctx.destination);
     osc.start();
     await ctx.resume();
