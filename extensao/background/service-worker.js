@@ -436,3 +436,8 @@ chrome.runtime.onInstalled.addListener(async (detalhes) => {
 chrome.runtime.onStartup.addListener(() => {
   criarMenus();
 });
+
+// Acesso pelo DevTools do service worker (chrome://extensions → "service worker"):
+//   maestro.motor.estado()  — ver o que o Maestro está pensando
+// Também é usado pelos testes de ponta a ponta.
+globalThis.maestro = { motor, ajudante, usarAba, usarApp, pronto };
