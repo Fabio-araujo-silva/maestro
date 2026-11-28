@@ -45,6 +45,7 @@ function agendarSalvar() {
     avisarPopups();
     ajustarVigia(estado);
     ajustarManterVivo(estado);
+    prepararAjudante(estado);
     try {
       await chrome.storage.session.set({ motor: motor.serializar(), registro: registro.linhas() });
     } catch (e) {
@@ -173,6 +174,19 @@ function ajustarManterVivo(estado) {
     clearInterval(manterVivo);
     manterVivo = 0;
   }
+}
+
+// Com a música num app do computador, o ajudante fica aberto e pronto: a primeira
+// pausa sai em milissegundos, sem esperar o programa abrir (~1 s no Windows).
+let ultimaTentativaAjudante = 0;
+function prepararAjudante(estado) {
+  const usaApp = estado.fonte?.tipo === 'app' && estado.ligado;
+  ajudante.definirManterConectado(usaApp, 'fonte');
+  if (!usaApp || ajudante.conectado || ajudante.estado === 'ausente') return;
+  const agora = Date.now();
+  if (agora - ultimaTentativaAjudante < 30000) return;
+  ultimaTentativaAjudante = agora;
+  ajudante.ola().then((r) => log('ajudante preparado:', r.ok ? 'ok' : r.erro));
 }
 
 chrome.alarms.onAlarm.addListener(async (alarme) => {
