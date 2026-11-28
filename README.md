@@ -140,6 +140,7 @@ Não: o Maestro reage ao que toca no navegador. A música pode estar no navegado
 ## 🧪 Qualidade
 
 - **120 testes automatizados**: o motor de decisão com relógio simulado, o ajudante do Windows contra um app de mídia real (silencioso), o ajudante do Mac num simulador da ponte ObjC, e testes de ponta a ponta num Chrome de verdade com áudio de verdade (mudo) — incluindo o Chrome derrubando o service worker no meio de uma pausa.
+- **Validado no YouTube de verdade:** a música pausa ≈ 0,7 s depois de a aula começar e volta do mesmo segundo em que parou, com o volume subindo suave até exatamente o valor de antes ([números](docs/como-funciona.md#números-medidos)).
 - **Nenhuma dependência** na extensão nem no ajudante: só APIs do navegador e do sistema.
 
 ## 📄 Licença
